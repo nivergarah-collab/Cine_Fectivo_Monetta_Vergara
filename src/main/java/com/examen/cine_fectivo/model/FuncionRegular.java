@@ -15,7 +15,7 @@ public class FuncionRegular extends Funcion implements Proyectable{
     }
 
     public FuncionRegular(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, EstadoFuncion estado, FormatoProyeccion formato, TipoPantalla tipo_pantalla, int dias_en_cartelera) {
-        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma, estado);
+        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma);
         this.formato = formato;
         this.tipo_pantalla = tipo_pantalla;
         this.dias_en_cartelera = dias_en_cartelera;
