@@ -20,14 +20,14 @@ public abstract class Funcion {
     }
 
 
-    public Funcion(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, EstadoFuncion estado) {
+    public Funcion(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma) {
         this.id = id;
         this.titulo_pelicula = titulo_pelicula;
         this.duracion = duracion;
         this.numero_entradas_vendidas = numero_entradas_vendidas;
         this.sala = sala;
         this.idioma = idioma;
-        this.estado = estado;
+        this.estado = EstadoFuncion.PROGRAMADA;
     }
 
     //setters

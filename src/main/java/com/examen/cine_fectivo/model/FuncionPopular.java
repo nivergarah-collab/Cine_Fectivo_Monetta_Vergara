@@ -14,7 +14,7 @@ public class FuncionPopular extends Funcion implements Proyectable {
     }
 
     public FuncionPopular(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, EstadoFuncion estado, boolean aplica_descuento, boolean puede_rembolsarse, int entradas_promocionales) {
-        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma, estado);
+        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma);
         this.aplica_descuento = aplica_descuento;
         this.puede_rembolsarse = puede_rembolsarse;
         this.entradas_promocionales = entradas_promocionales;
