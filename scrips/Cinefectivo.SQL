@@ -1,8 +1,8 @@
-CREATE DATABASE IF NOT EXISTS cine_efectivo
+CREATE DATABASE IF NOT EXISTS cine_fectivo
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
-USE cine_efectivo;
+USE cine_fectivo;
 
 -- 1. Catálogo de tipos de función (1 = Regular, 2 = Popular)
 CREATE TABLE tipo_funcion (
@@ -17,7 +17,6 @@ CREATE TABLE sala (
                       capacidad INT NOT NULL,
                       pantalla ENUM('NORMAL', 'FULL') NOT NULL,
                       tipo_sala ENUM('NORMAL', 'VIP') NOT NULL,
-                      formatos_disponibles VARCHAR(30) NOT NULL, -- Ej: 'DOS_D' o 'DOS_D,TRES_D'
                       CONSTRAINT chk_sala_capacidad CHECK (capacidad BETWEEN 20 AND 250)
 );
 
@@ -33,12 +32,12 @@ CREATE TABLE funcion (
                          estado ENUM('PROGRAMADA', 'EN_CURSO', 'FINALIZADA') NOT NULL DEFAULT 'PROGRAMADA',
 
     -- Columnas exclusivas de FuncionRegular (id_tipo = 1)
-                         aplica_descuento TINYINT(1) NULL,
-                         puede_reembolsarse TINYINT(1) NULL,
+                         aplica_descuento BOOLEAN default false,
+                         puede_reembolsarse BOOLEAN default false,
                          entradas_promocionales INT NULL,
 
     -- Columnas exclusivas de FuncionPopular (id_tipo = 2)
-                         formato ENUM('DOS_D', 'TRES_D') NULL,
+                         formato ENUM('2D', '3D') NULL,
                          tipo_pantalla ENUM('NORMAL', 'FULL') NULL,
                          dias_en_cartelera INT NULL,
 
@@ -57,10 +56,10 @@ INSERT INTO tipo_funcion (id, nombre) VALUES
                                           (1, 'Función Regular'),
                                           (2, 'Función Popular');
 
-INSERT INTO sala (codigo, nombre, capacidad, pantalla, tipo_sala, formatos_disponibles) VALUES
-                                                                                            ('SALA-01', 'Sala Familiar Norte', 120, 'NORMAL', 'NORMAL', 'DOS_D'),
-                                                                                            ('SALA-02', 'Sala Mega Full', 200, 'FULL', 'NORMAL', 'DOS_D,TRES_D'),
-                                                                                            ('SALA-03', 'Sala Efectivo VIP', 45, 'FULL', 'VIP', 'DOS_D,TRES_D');
+INSERT INTO sala (codigo, nombre, capacidad, pantalla, tipo_sala) VALUES
+                                                                                            ('SALA-01', 'Sala Familiar Norte', 120, 'NORMAL', 'NORMAL'),
+                                                                                            ('SALA-02', 'Sala Mega Full', 200, 'FULL', 'NORMAL'),
+                                                                                            ('SALA-03', 'Sala Efectivo VIP', 45, 'FULL', 'VIP');
 
 -- Ejemplos de funciones precargadas
 INSERT INTO funcion (
@@ -68,7 +67,7 @@ INSERT INTO funcion (
     aplica_descuento, puede_reembolsarse, entradas_promocionales
 ) VALUES (
              1, 'Mi Vecino Totoro', 95, 40, 'SALA-01', 'ESPANOL', 'PROGRAMADA',
-             1, 1, 3
+             false, false, 3
          );
 
 INSERT INTO funcion (
@@ -76,5 +75,5 @@ INSERT INTO funcion (
     formato, tipo_pantalla, dias_en_cartelera
 ) VALUES (
              2, 'Duna: Parte Dos', 166, 30, 'SALA-03', 'SUBTITULADA', 'PROGRAMADA',
-             'TRES_D', 'FULL', 21
+             '3D', 'FULL', 21
          );
