@@ -13,7 +13,7 @@
 
 
     <children>
-        <Label layoutY="79.0" prefHeight="125.0" prefWidth="564.0" text="NICO LA CHUPA" />
+        <Label layoutY="79.0" prefHeight="125.0" prefWidth="564.0" text="Salas" />
         <Button fx:id="BottonVolver" mnemonicParsing="false" onAction="#volverAVista1" prefHeight="73.0" prefWidth="214.0" text="volver" />
     </children>
 
