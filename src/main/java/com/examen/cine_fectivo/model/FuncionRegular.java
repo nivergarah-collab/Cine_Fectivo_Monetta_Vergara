@@ -1,24 +1,19 @@
 package com.examen.cine_fectivo.model;
 
-import com.examen.cine_fectivo.model.enums.EstadoFuncion;
-import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
 import com.examen.cine_fectivo.model.enums.Idioma;
-import com.examen.cine_fectivo.model.enums.TipoPantalla;
 
 public class FuncionRegular extends Funcion implements Proyectable{
-    private FormatoProyeccion formato;
-    private TipoPantalla tipo_pantalla;
-    private int dias_en_cartelera;
 
 
-    public FuncionRegular() {
-    }
+    private boolean aplica_descuento;
+    private boolean puede_reembolsarse;
+    private int entradas_promocionales;
 
-    public FuncionRegular(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, EstadoFuncion estado, FormatoProyeccion formato, TipoPantalla tipo_pantalla, int dias_en_cartelera) {
-        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma);
-        this.formato = formato;
-        this.tipo_pantalla = tipo_pantalla;
-        this.dias_en_cartelera = dias_en_cartelera;
+    public FuncionRegular(String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, boolean aplica_descuento, boolean puede_reembolsarse, int entradas_promocionales) {
+        super(titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma);
+        setAplica_descuento(aplica_descuento);
+        setPuede_reembolsarse(puede_reembolsarse);
+        setEntradas_promocionales(entradas_promocionales);
     }
 
     //Override
@@ -32,57 +27,62 @@ public class FuncionRegular extends Funcion implements Proyectable{
         return false;
     }
 
-
-    //Setters
-    public void setFormato(FormatoProyeccion formato) {
-        this.formato = formato;
+    @Override
+    public void setNumero_entradas_vendidas(int numero_entradas_vendidas) {
+        if (getSala() != null && numero_entradas_vendidas + entradas_promocionales > getSala().getCapacidad()) {
+            throw new IllegalArgumentException("Las entradas vendidas mas las promocionales no pueden superar la capacidad de la sala.");
+        }
+        super.setNumero_entradas_vendidas(numero_entradas_vendidas);
     }
 
-    public void setTipo_pantalla(TipoPantalla tipo_pantalla) {
-        this.tipo_pantalla = tipo_pantalla;
+    @Override
+    public void setSala(Sala sala) {
+        if (sala != null && getNumero_entradas_vendidas() + entradas_promocionales > sala.getCapacidad()) {
+            throw new IllegalArgumentException("La sala no tiene capacidad para las entradas vendidas y las promocionales.");
+        }
+        super.setSala(sala);
     }
 
-    public void setDias_en_cartelera(int dias_en_cartelera) {
-        this.dias_en_cartelera = dias_en_cartelera;
+
+    //setters
+    public void setAplica_descuento(boolean aplica_descuento) {
+        this.aplica_descuento = aplica_descuento;
+    }
+
+    public void setPuede_reembolsarse(boolean puede_reembolsarse) {
+        this.puede_reembolsarse = puede_reembolsarse;
+    }
+
+    public void setEntradas_promocionales(int entradas_promocionales) {
+        if (entradas_promocionales < 0 || entradas_promocionales > 5) {
+            throw new IllegalArgumentException("Las entradas promocionales no pueden ser un numero negativo o mayor a 5.");
+        }
+        if (entradas_promocionales > super.entradasRestantes() ) {
+            throw new IllegalArgumentException("No hay suficientes entradas para realizar la promocion");
+        }
+
+
+        this.entradas_promocionales = entradas_promocionales;
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    //Getters
-    public FormatoProyeccion getFormato() {
-        return formato;
+    @Override
+    public int entradasRestantes() {
+        return super.entradasRestantes() - entradas_promocionales;
     }
 
-    public TipoPantalla getTipo_pantalla() {
-        return tipo_pantalla;
+    //getters
+    public boolean isAplica_descuento() {
+        return aplica_descuento;
     }
 
-    public int getDias_en_cartelera() {
-        return dias_en_cartelera;
+    public boolean isPuede_reembolsarse() {
+        return puede_reembolsarse;
+    }
+
+    public int getEntradas_promocionales() {
+        return entradas_promocionales;
     }
 }
+
+
