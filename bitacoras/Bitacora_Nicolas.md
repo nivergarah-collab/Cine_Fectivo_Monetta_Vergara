@@ -8,12 +8,7 @@ Bitacora Nicolas 041222026
 
 a)Agregados las validaciones basicas a funcion
 b)Agregados validaciones parciales en funcion regular y popular. 
-  !!! necesario resolver problema con:
-
-    setNumero_Entradas_Vendidas() // Funcion regular
-    setSala() // Ambas hijas ( problemas con el constructor y la doble validacion) 
-    
-
+  
 
 
 

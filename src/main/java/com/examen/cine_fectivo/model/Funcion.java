@@ -88,7 +88,6 @@ public abstract class Funcion {
 
 
     //AUXILIARES
-
     public int entradasRestantes(){
         return this.sala.getCapacidad() - this.numero_entradas_vendidas;
     }
@@ -99,6 +98,9 @@ public abstract class Funcion {
             case EN_CURSO -> estado = EstadoFuncion.FINALIZADA;
             case FINALIZADA -> throw new IllegalArgumentException("La funcion ya finalizo; no puede avanzar de estado.");
         }
+
+
+
     }
 
 

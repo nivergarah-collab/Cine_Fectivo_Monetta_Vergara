@@ -3,13 +3,15 @@ package com.examen.cine_fectivo.model;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
 
+import java.util.List;
+
 public class Sala {
     private String codigo;
     private String nombre;
     private int capacidad;
     private TipoPantalla pantalla;
     private TipoSala tipo_sala;
-
+    private List<Funcion> funciones;
 
     public Sala(String codigo, String nombre, int capacidad, TipoPantalla pantalla, TipoSala tipo_sala) {
         this.codigo = codigo;
@@ -18,6 +20,7 @@ public class Sala {
         this.pantalla = pantalla;
         this.tipo_sala = tipo_sala;
     }
+
 
 
     //Setters
@@ -40,6 +43,13 @@ public class Sala {
     public void setTipo_sala(TipoSala tipo_sala) {
         this.tipo_sala = tipo_sala;
     }
+
+
+    public void addFuncion(Funcion funcion){
+        this.funciones.add(funcion);
+    }
+
+
 
 
     //Getters
