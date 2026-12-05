@@ -1,5 +1,6 @@
 package com.examen.cine_fectivo.controller;
 
+import com.examen.cine_fectivo.model.enums.Idioma;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

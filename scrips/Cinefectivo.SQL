@@ -16,7 +16,7 @@ CREATE TABLE sala (
                       nombre VARCHAR(100) NOT NULL,
                       capacidad INT NOT NULL,
                       pantalla ENUM('NORMAL', 'FULL') NOT NULL,
-                      tipo_sala ENUM('NORMAL', 'VIP') NOT NULL,
+                      tipo_sala ENUM('REGULAR', 'VIP') NOT NULL,
                       CONSTRAINT chk_sala_capacidad CHECK (capacidad BETWEEN 20 AND 250)
 );
 
@@ -57,8 +57,8 @@ INSERT INTO tipo_funcion (id, nombre) VALUES
                                           (2, 'Función Popular');
 
 INSERT INTO sala (codigo, nombre, capacidad, pantalla, tipo_sala) VALUES
-                                                                                            ('SALA-01', 'Sala Familiar Norte', 120, 'NORMAL', 'NORMAL'),
-                                                                                            ('SALA-02', 'Sala Mega Full', 200, 'FULL', 'NORMAL'),
+                                                                                            ('SALA-01', 'Sala Familiar Norte', 120, 'NORMAL', 'REGULAR'),
+                                                                                            ('SALA-02', 'Sala Mega Full', 200, 'FULL', 'REGULAR'),
                                                                                             ('SALA-03', 'Sala Efectivo VIP', 45, 'FULL', 'VIP');
 
 -- Ejemplos de funciones precargadas
@@ -77,3 +77,6 @@ INSERT INTO funcion (
              2, 'Duna: Parte Dos', 166, 30, 'SALA-03', 'SUBTITULADA', 'PROGRAMADA',
              '3D', 'FULL', 21
          );
+
+
+

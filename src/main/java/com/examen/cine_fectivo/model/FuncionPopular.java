@@ -1,23 +1,22 @@
 package com.examen.cine_fectivo.model;
 
-import com.examen.cine_fectivo.model.enums.EstadoFuncion;
+
+import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
 import com.examen.cine_fectivo.model.enums.Idioma;
+import com.examen.cine_fectivo.model.enums.TipoPantalla;
 
 public class FuncionPopular extends Funcion implements Proyectable {
 
-    private boolean aplica_descuento;
-    private boolean puede_rembolsarse;
-    private int entradas_promocionales;
+    private FormatoProyeccion formato;
+    private TipoPantalla tipoPantalla;
+    private int diasEnCartelera;
 
 
-    public FuncionPopular() {
-    }
-
-    public FuncionPopular(int id, String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, EstadoFuncion estado, boolean aplica_descuento, boolean puede_rembolsarse, int entradas_promocionales) {
-        super(id, titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma, estado);
-        this.aplica_descuento = aplica_descuento;
-        this.puede_rembolsarse = puede_rembolsarse;
-        this.entradas_promocionales = entradas_promocionales;
+    public FuncionPopular(String tituloPelicula, int duracion, int numeroEntradasVendidas, Sala sala, Idioma idioma, FormatoProyeccion formato, TipoPantalla tipoPantalla, int diasEnCartelera) {
+        super(tituloPelicula, duracion, numeroEntradasVendidas, sala, idioma);
+        setFormato(formato);
+        setTipoPantalla(tipoPantalla);
+        setDiasEnCartelera(diasEnCartelera);
     }
 
     //Override
@@ -31,36 +30,57 @@ public class FuncionPopular extends Funcion implements Proyectable {
         return false;
     }
 
-    //setters
-    public void setAplica_descuento(boolean aplica_descuento) {
-        this.aplica_descuento = aplica_descuento;
+    @Override
+    public void setSala(Sala sala) {
+        if (sala != null && tipoPantalla != null && tipoPantalla != sala.getPantalla()) {
+            throw new IllegalArgumentException("La sala seleccionada no es compatible con el tipo de pantalla de la funcion.");
+        }
+        super.setSala(sala);
     }
 
-    public void setPuede_rembolsarse(boolean puede_rembolsarse) {
-        this.puede_rembolsarse = puede_rembolsarse;
+    //Setters
+    public void setFormato(FormatoProyeccion formato) {
+        if (formato == null) {
+            throw new IllegalArgumentException("Debe seleccionar un formato 2D o 3D.");
+        }
+        this.formato = formato;
     }
 
-    public void setEntradas_promocionales(int entradas_promocionales) {
-        this.entradas_promocionales = entradas_promocionales;
+    public void setTipoPantalla(TipoPantalla tipoPantalla) {
+
+        if (tipoPantalla == null) {
+            throw new IllegalArgumentException("Debe seleccionar un tipo de pantalla.");
+        }
+
+        if (this.getSala() == null) {
+            throw new IllegalArgumentException("Debe asignarse una sala antes de definir el tipo de pantalla");
+        }
+        if (tipoPantalla != this.getSala().getPantalla()) {
+            throw new IllegalArgumentException("El tipo de pantalla requerido por la funcion no es compatible con la sala");
+        }
+        this.tipoPantalla = tipoPantalla;
     }
 
-
-
-
-
-
-
-
-    //getters
-    public boolean isAplica_descuento() {
-        return aplica_descuento;
+    public void setDiasEnCartelera(int diasEnCartelera) {
+        if (diasEnCartelera < 14 || diasEnCartelera > 60) {
+            throw new IllegalArgumentException("Los dias en cartelera deben estar entre 14 y 60 dias");
+        }
+        this.diasEnCartelera = diasEnCartelera;
     }
 
-    public boolean isPuede_rembolsarse() {
-        return puede_rembolsarse;
+    //Getters
+    public FormatoProyeccion getFormato() {
+        return formato;
     }
 
-    public int getEntradas_promocionales() {
-        return entradas_promocionales;
+    public TipoPantalla getTipoPantalla() {
+        return tipoPantalla;
+    }
+
+    public int getDiasEnCartelera() {
+        return diasEnCartelera;
     }
 }
+
+
+
