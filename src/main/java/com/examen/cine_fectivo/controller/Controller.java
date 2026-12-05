@@ -9,6 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.scene.control.Label;
@@ -18,15 +19,8 @@ import javafx.scene.control.Label;
 public class Controller {
 
 
-    @FXML
-    private Label welcomeText;
-
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
-    }
-
-    @FXML private Button cambiarPestana;
+    @FXML private HBox inicialBox;
+    @FXML private Button cambiarButton;
 
     @FXML
     private void irAVista2(ActionEvent event) throws IOException {
