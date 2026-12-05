@@ -12,7 +12,7 @@ situacion: revisado en general. dudas en el metodo auxiliar y en las validacione
 
 
 --Funcion Popular
-(X) Los días en cartelera no pueden ser menores a 14 ni mayores a 60.
+(OK) Los días en cartelera no pueden ser menores a 14 ni mayores a 60.
 
 --Funcion regular
 (OK) Para tener entrada promocionales no puede ser menor a 0 ni mayor a 5 y se descuentas de la capacidad de la sala.
