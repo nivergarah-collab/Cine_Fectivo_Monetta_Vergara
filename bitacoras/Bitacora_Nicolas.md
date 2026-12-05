@@ -1,17 +1,24 @@
 Bitacora Nicolas 041222026
+!!!! por definir: 
+1) la lista de funciones de una sala entra al sql ? Rp: No ?  la funcion en si ya trae la sala, basta con hacer joins
+2) si se elimina o no el codigo o nombre de la sala, por un ID compuesto autoincremetal
+!!!!!
 
 
 
 
-001_003:
+001_004
+a) Se crearon los metodos setter de sala. Se agrega a los atributos la lista de funciones. 
+b) 
 
+
+extra: se refactorizaron los nombrea atributos a camelCase
+
+001_003:S
+(d4cb262 Bitacora con profesor prueba merge)
 
 a)Agregados las validaciones basicas a funcion
 b)Agregados validaciones parciales en funcion regular y popular. 
-  
-
-
-
 
 001_002:
 ( 043ba56 "001_002_Modelos_EnumsCompletados" ) 

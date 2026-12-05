@@ -5,15 +5,15 @@ import com.examen.cine_fectivo.model.enums.Idioma;
 public class FuncionRegular extends Funcion implements Proyectable{
 
 
-    private boolean aplica_descuento;
-    private boolean puede_reembolsarse;
-    private int entradas_promocionales;
+    private boolean aplicaDescuento;
+    private boolean puedeReembolsarse;
+    private int entradasPromocionales;
 
-    public FuncionRegular(String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma, boolean aplica_descuento, boolean puede_reembolsarse, int entradas_promocionales) {
-        super(titulo_pelicula, duracion, numero_entradas_vendidas, sala, idioma);
-        setAplica_descuento(aplica_descuento);
-        setPuede_reembolsarse(puede_reembolsarse);
-        setEntradas_promocionales(entradas_promocionales);
+    public FuncionRegular(String tituloPelicula, int duracion, int numeroEntradasVendidas, Sala sala, Idioma idioma, boolean aplicaDescuento, boolean puedeReembolsarse, int entradasPromocionales) {
+        super(tituloPelicula, duracion, numeroEntradasVendidas, sala, idioma);
+        setAplicaDescuento(aplicaDescuento);
+        setPuedeReembolsarse(puedeReembolsarse);
+        setEntradasPromocionales(entradasPromocionales);
     }
 
     //Override
@@ -28,16 +28,16 @@ public class FuncionRegular extends Funcion implements Proyectable{
     }
 
     @Override
-    public void setNumero_entradas_vendidas(int numero_entradas_vendidas) {
-        if (getSala() != null && numero_entradas_vendidas + entradas_promocionales > getSala().getCapacidad()) {
+    public void setNumeroEntradasVendidas(int numeroEntradasVendidas) {
+        if (getSala() != null && numeroEntradasVendidas + entradasPromocionales > getSala().getCapacidad()) {
             throw new IllegalArgumentException("Las entradas vendidas mas las promocionales no pueden superar la capacidad de la sala.");
         }
-        super.setNumero_entradas_vendidas(numero_entradas_vendidas);
+        super.setNumeroEntradasVendidas(numeroEntradasVendidas);
     }
 
     @Override
     public void setSala(Sala sala) {
-        if (sala != null && getNumero_entradas_vendidas() + entradas_promocionales > sala.getCapacidad()) {
+        if (sala != null && getNumeroEntradasVendidas() + entradasPromocionales > sala.getCapacidad()) {
             throw new IllegalArgumentException("La sala no tiene capacidad para las entradas vendidas y las promocionales.");
         }
         super.setSala(sala);
@@ -45,43 +45,43 @@ public class FuncionRegular extends Funcion implements Proyectable{
 
 
     //setters
-    public void setAplica_descuento(boolean aplica_descuento) {
-        this.aplica_descuento = aplica_descuento;
+    public void setAplicaDescuento(boolean aplicaDescuento) {
+        this.aplicaDescuento = aplicaDescuento;
     }
 
-    public void setPuede_reembolsarse(boolean puede_reembolsarse) {
-        this.puede_reembolsarse = puede_reembolsarse;
+    public void setPuedeReembolsarse(boolean puedeReembolsarse) {
+        this.puedeReembolsarse = puedeReembolsarse;
     }
 
-    public void setEntradas_promocionales(int entradas_promocionales) {
-        if (entradas_promocionales < 0 || entradas_promocionales > 5) {
+    public void setEntradasPromocionales(int entradasPromocionales) {
+        if (entradasPromocionales < 0 || entradasPromocionales > 5) {
             throw new IllegalArgumentException("Las entradas promocionales no pueden ser un numero negativo o mayor a 5.");
         }
-        if (entradas_promocionales > super.entradasRestantes() ) {
+        if (entradasPromocionales > super.entradasRestantes() ) {
             throw new IllegalArgumentException("No hay suficientes entradas para realizar la promocion");
         }
 
 
-        this.entradas_promocionales = entradas_promocionales;
+        this.entradasPromocionales = entradasPromocionales;
     }
 
 
     @Override
     public int entradasRestantes() {
-        return super.entradasRestantes() - entradas_promocionales;
+        return super.entradasRestantes() - entradasPromocionales;
     }
 
     //getters
-    public boolean isAplica_descuento() {
-        return aplica_descuento;
+    public boolean isAplicaDescuento() {
+        return aplicaDescuento;
     }
 
-    public boolean isPuede_reembolsarse() {
-        return puede_reembolsarse;
+    public boolean isPuedeReembolsarse() {
+        return puedeReembolsarse;
     }
 
-    public int getEntradas_promocionales() {
-        return entradas_promocionales;
+    public int getEntradasPromocionales() {
+        return entradasPromocionales;
     }
 }
 

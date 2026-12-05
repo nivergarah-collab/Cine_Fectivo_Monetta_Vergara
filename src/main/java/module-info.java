@@ -6,7 +6,8 @@ module com.examen.cine_fectivo {
     // JavaFX necesita acceso por reflexión a estos paquetes
     opens com.examen.cine_fectivo to javafx.fxml;
     opens com.examen.cine_fectivo.controller to javafx.fxml;
-    // opens com.examen.cine_fectivo.model to javafx.base;   // descomentar al crear la primera clase del modelo
+    opens com.examen.cine_fectivo.model to javafx.base;   // descomentar al crear la primera clase del modelo
 
     exports com.examen.cine_fectivo;
+
 }
