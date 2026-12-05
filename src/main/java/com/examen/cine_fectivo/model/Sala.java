@@ -58,14 +58,27 @@ public class Sala {
         this.tipoSala = tipoSala;
     }
 
-    public void addFuncion(Funcion funcion){
-        if (funciones.size() > 8 ){
-            throw new IllegalArgumentException("Error al registrar. Sala con el limite de funciones asignadas");
+    public void agregarFuncion(Funcion funcion) {
+        if (funcion == null) {
+            throw new IllegalArgumentException("Debe indicar una funcion.");
         }
-        //Revisar los validadores de las funciones si debo repetirlos o no.
-        funciones.add(funcion);
-        System.out.println(funcion.toString() + " registrado correctamente");
+        if (funciones.contains(funcion)) {
+            throw new IllegalArgumentException("La funcion ya esta registrada en esta sala.");
+        }
+        if (funciones.size() >= 8) {
+            throw new IllegalArgumentException("La sala ya tiene el maximo de 8 funciones.");
+        }
 
+        Sala anterior = funcion.getSala();
+        funcion.setSala(this);
+        if (anterior != null && anterior != this) {
+            anterior.funciones.remove(funcion);
+        }
+        funciones.add(funcion);
+    }
+
+    public List<Funcion> getFunciones() {
+        return List.copyOf(funciones);               // para que nadie agregue por fuera y se salte las validaciones
     }
 
 
