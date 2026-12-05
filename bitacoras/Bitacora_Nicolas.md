@@ -1,7 +1,10 @@
 Bitacora Nicolas 041222026
 !!!! por definir: 
 1) la lista de funciones de una sala entra al sql ? Rp: No ?  la funcion en si ya trae la sala, basta con hacer joins
+select funcion right join sala  
 2) si se elimina o no el codigo o nombre de la sala, por un ID compuesto autoincremetal
+3) definir todos los toString. revisar si hay que definir los equal
+4) IMPORTANTE:Al momento de crear cualquier sala hay que llamar igual mente a sala.agregarFuncion()
 !!!!!
 
 
