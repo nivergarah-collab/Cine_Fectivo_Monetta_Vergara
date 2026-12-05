@@ -11,10 +11,6 @@ public class Sala {
     private TipoSala tipo_sala;
 
 
-    public Sala() {
-    }
-
-
     public Sala(String codigo, String nombre, int capacidad, TipoPantalla pantalla, TipoSala tipo_sala) {
         this.codigo = codigo;
         this.nombre = nombre;
