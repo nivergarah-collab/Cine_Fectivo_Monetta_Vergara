@@ -3,6 +3,7 @@ package com.examen.cine_fectivo.model;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Sala {
@@ -10,15 +11,16 @@ public class Sala {
     private String nombre;
     private int capacidad;
     private TipoPantalla pantalla;
-    private TipoSala tipo_sala;
+    private TipoSala tipoSala;
     private List<Funcion> funciones;
 
-    public Sala(String codigo, String nombre, int capacidad, TipoPantalla pantalla, TipoSala tipo_sala) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.capacidad = capacidad;
-        this.pantalla = pantalla;
-        this.tipo_sala = tipo_sala;
+    public Sala(String nombre, int capacidad, TipoPantalla pantalla, TipoSala tipoSala) {
+        setNombre(nombre);
+        setCapacidad(capacidad);
+        setPantalla(pantalla);
+        setTipoSala(tipoSala);
+        this.funciones = new ArrayList<>();
+
     }
 
 
@@ -29,27 +31,42 @@ public class Sala {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la sala no puede estar vacio");
+        }
+        this.nombre = nombre.trim();
     }
 
     public void setCapacidad(int capacidad) {
+        if (capacidad < 60 || capacidad > 240) {
+            throw new IllegalArgumentException("La capacidad de la sala debe estar entre 20 a 50 asientos.");
+        }
         this.capacidad = capacidad;
     }
 
     public void setPantalla(TipoPantalla pantalla) {
+        if (pantalla == null) {
+            throw new IllegalArgumentException("Debe seleccionar un idioma.");
+        }
         this.pantalla = pantalla;
     }
 
-    public void setTipo_sala(TipoSala tipo_sala) {
-        this.tipo_sala = tipo_sala;
+    public void setTipoSala(TipoSala tipoSala) {
+        if (tipoSala == null) {
+            throw new IllegalArgumentException("Debe seleccionar un idioma.");
+        }
+        this.tipoSala = tipoSala;
     }
-
 
     public void addFuncion(Funcion funcion){
-        this.funciones.add(funcion);
+        if (funciones.size() > 8 ){
+            throw new IllegalArgumentException("Error al registrar. Sala con el limite de funciones asignadas");
+        }
+        //Revisar los validadores de las funciones si debo repetirlos o no.
+        funciones.add(funcion);
+        System.out.println(funcion.toString() + " registrado correctamente");
+
     }
-
-
 
 
     //Getters
@@ -69,8 +86,8 @@ public class Sala {
         return pantalla;
     }
 
-    public TipoSala getTipo_sala() {
-        return tipo_sala;
+    public TipoSala getTipoSala() {
+        return tipoSala;
     }
 
 

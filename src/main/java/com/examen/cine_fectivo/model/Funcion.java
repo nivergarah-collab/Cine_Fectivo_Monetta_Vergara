@@ -8,18 +8,18 @@ public abstract class Funcion {
 
     private int id;
     // NO SE USA ACA: private int id_tipo;
-    private String titulo_pelicula;
+    private String tituloPelicula;
     private int duracion;
-    private int numero_entradas_vendidas;
+    private int numeroEntradasVendidas;
     private Sala sala;
     private Idioma idioma;
     private EstadoFuncion estado;
 
-    public Funcion(String titulo_pelicula, int duracion, int numero_entradas_vendidas, Sala sala, Idioma idioma) {
-        setTitulo_pelicula(titulo_pelicula);
+    public Funcion(String tituloPelicula, int duracion, int numeroEntradasVendidas, Sala sala, Idioma idioma) {
+        setTituloPelicula(tituloPelicula);
         setDuracion(duracion);
         setSala(sala);
-        setNumero_entradas_vendidas(numero_entradas_vendidas);
+        setNumeroEntradasVendidas(numeroEntradasVendidas);
         setIdioma(idioma);
         this.estado = EstadoFuncion.PROGRAMADA;
     }
@@ -32,11 +32,11 @@ public abstract class Funcion {
         this.id = id;
     }
 
-    public void setTitulo_pelicula(String titulo_pelicula) {
-        if (titulo_pelicula == null || titulo_pelicula.isBlank()) {
+    public void setTituloPelicula(String tituloPelicula) {
+        if (tituloPelicula == null || tituloPelicula.isBlank()) {
             throw new IllegalArgumentException("El titulo de la pelicula no puede estar vacío.");
         }
-        this.titulo_pelicula = titulo_pelicula.trim();
+        this.tituloPelicula = tituloPelicula.trim();
     }
 
     public void setDuracion(int duracion) {
@@ -46,24 +46,24 @@ public abstract class Funcion {
         this.duracion = duracion;
     }
 
-    public void setNumero_entradas_vendidas(int numero_entradas_vendidas) {
-        if (numero_entradas_vendidas < 0) {
+    public void setNumeroEntradasVendidas(int numeroEntradasVendidas) {
+        if (numeroEntradasVendidas < 0) {
             throw new IllegalArgumentException("El numero de entradas vendidas no puede ser negativo.");
         }
         if (sala == null) {
             throw new IllegalArgumentException("Debe asignarse una sala antes de registrar entradas vendidas.");
         }
-        if (numero_entradas_vendidas > sala.getCapacidad()) {
+        if (numeroEntradasVendidas > sala.getCapacidad()) {
             throw new IllegalArgumentException("El numero de entradas vendidas no puede ser mayor a la capacidad de la sala.");
         }
-        this.numero_entradas_vendidas = numero_entradas_vendidas;
+        this.numeroEntradasVendidas = numeroEntradasVendidas;
     }
 
     public void setSala(Sala sala) {
         if (sala == null) {
             throw new IllegalArgumentException("Debe seleccionar una sala.");
         }
-        if (numero_entradas_vendidas > sala.getCapacidad()) {
+        if (numeroEntradasVendidas > sala.getCapacidad()) {
             throw new IllegalArgumentException("No puede elegirse una sala con menor capacidad que el numero de entradas vendidas.");
         }
         this.sala = sala;
@@ -89,7 +89,7 @@ public abstract class Funcion {
 
     //AUXILIARES
     public int entradasRestantes(){
-        return this.sala.getCapacidad() - this.numero_entradas_vendidas;
+        return this.sala.getCapacidad() - this.numeroEntradasVendidas;
     }
 
     public void avanzarEstado() {
@@ -105,48 +105,21 @@ public abstract class Funcion {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     //getters
     public int getId() {
         return id;
     }
 
-    public String getTitulo_pelicula() {
-        return titulo_pelicula;
+    public String getTituloPelicula() {
+        return tituloPelicula;
     }
 
     public int getDuracion() {
         return duracion;
     }
 
-    public int getNumero_entradas_vendidas() {
-        return numero_entradas_vendidas;
+    public int getNumeroEntradasVendidas() {
+        return numeroEntradasVendidas;
     }
 
     public Sala getSala() {
