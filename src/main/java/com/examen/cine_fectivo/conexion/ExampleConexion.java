@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ExampleConexion {
-    private static final String URL = "jdbc:mysql://localhost:3306/cine_efectivo";
+    private static final String URL = "jdbc:mysql://localhost:3306/cine_fectivo";
     private static final String USUARIO = "";
     private static final String CLAVE = "";
 

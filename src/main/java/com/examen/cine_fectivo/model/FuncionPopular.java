@@ -17,8 +17,8 @@ public class FuncionPopular extends Funcion implements Proyectable {
         setFormato(formato);
         setTipoPantalla(tipoPantalla);
         setDiasEnCartelera(diasEnCartelera);
+        registrarEnSala();
     }
-
     //Override
     @Override
     public boolean paraProyectar() {

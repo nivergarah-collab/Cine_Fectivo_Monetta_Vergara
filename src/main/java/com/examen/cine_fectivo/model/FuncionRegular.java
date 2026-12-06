@@ -14,6 +14,7 @@ public class FuncionRegular extends Funcion implements Proyectable{
         setAplicaDescuento(aplicaDescuento);
         setPuedeReembolsarse(puedeReembolsarse);
         setEntradasPromocionales(entradasPromocionales);
+        registrarEnSala();
     }
 
     //Override
