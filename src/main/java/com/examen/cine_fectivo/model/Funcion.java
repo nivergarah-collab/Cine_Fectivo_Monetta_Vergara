@@ -115,6 +115,8 @@ public abstract class Funcion {
         return this.sala.getCapacidad() - this.numeroEntradasVendidas;
     }
 
+    public abstract int calcularValor();
+
     public void avanzarEstado() {
         switch (estado) {
             case PROGRAMADA -> estado = EstadoFuncion.EN_CURSO;
@@ -156,4 +158,29 @@ public abstract class Funcion {
     public EstadoFuncion getEstado() {
         return estado;
     }
+
+
+
+
+
+
+
+
+    @Override
+    public String toString() {
+        return tituloPelicula + " (" + idioma + ") - " + sala.getNombre();
+    }
+
+    public String detalle() {
+        return "Pelicula: " + tituloPelicula + "\n"
+                + "Duracion: " + duracion + " min\n"
+                + "Idioma: " + idioma + "\n"
+                + "Sala: " + sala + "\n"
+                + "Estado: " + estado + "\n"
+                + "Entradas vendidas: " + numeroEntradasVendidas + "\n"
+                + "Entradas restantes: " + entradasRestantes();
+    }
+
+
+
 }

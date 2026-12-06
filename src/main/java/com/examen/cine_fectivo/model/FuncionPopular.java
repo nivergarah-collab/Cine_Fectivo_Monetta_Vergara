@@ -1,11 +1,17 @@
 package com.examen.cine_fectivo.model;
 
 
+import com.examen.cine_fectivo.model.enums.EstadoFuncion;
 import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
 import com.examen.cine_fectivo.model.enums.Idioma;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 
 public class FuncionPopular extends Funcion implements Proyectable {
+
+    private static final int PRECIO_BASE = 4000;
+    private static final int RECARGO_3D = 1000;
+    private static final int RECARGO_PANTALLA_FULL = 1000;
+
 
     private FormatoProyeccion formato;
     private TipoPantalla tipoPantalla;
@@ -22,13 +28,27 @@ public class FuncionPopular extends Funcion implements Proyectable {
     //Override
     @Override
     public boolean paraProyectar() {
-        return false;
+        return getEstado() == EstadoFuncion.PROGRAMADA;
     }
 
     @Override
     public boolean paraFinalizar() {
-        return false;
+        return getEstado() == EstadoFuncion.EN_CURSO;
     }
+
+    @Override
+    public int calcularValor() {
+        int valor = PRECIO_BASE;
+        if (formato == FormatoProyeccion.FORMATO_3D) {
+            valor += RECARGO_3D;
+        }
+        if (tipoPantalla == TipoPantalla.FULL) {
+            valor += RECARGO_PANTALLA_FULL;
+        }
+        return valor;
+    }
+
+
 
     @Override
     public void setSala(Sala sala) {
@@ -80,6 +100,35 @@ public class FuncionPopular extends Funcion implements Proyectable {
     public int getDiasEnCartelera() {
         return diasEnCartelera;
     }
+
+
+
+
+
+
+
+
+
+
+
+    @Override
+    public String toString() {
+        return "[Popular " + getFormato() + "] " + super.toString();
+    }
+
+    @Override
+    public String detalle() {
+        return super.detalle() + "\n"
+                + "Tipo: Funcion popular\n"
+                + "Formato: " + getFormato() + "\n"
+                + "Pantalla: " + getTipoPantalla() + "\n"
+                + "Dias en cartelera: " + getDiasEnCartelera();
+    }
+
+
+
+
+
 }
 
 
