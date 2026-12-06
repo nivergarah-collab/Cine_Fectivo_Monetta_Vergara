@@ -18,7 +18,8 @@ public abstract class Funcion {
     public Funcion(String tituloPelicula, int duracion, int numeroEntradasVendidas, Sala sala, Idioma idioma) {
         setTituloPelicula(tituloPelicula);
         setDuracion(duracion);
-        setSala(sala);
+        validarSala(sala);
+        this.sala = sala;
         setNumeroEntradasVendidas(numeroEntradasVendidas);
         setIdioma(idioma);
         this.estado = EstadoFuncion.PROGRAMADA;
@@ -36,6 +37,10 @@ public abstract class Funcion {
         if (tituloPelicula == null || tituloPelicula.isBlank()) {
             throw new IllegalArgumentException("El titulo de la pelicula no puede estar vacío.");
         }
+        if (tituloPelicula.trim().length() > 150) {
+            throw new IllegalArgumentException("El titulo de la pelicula no puede superar los 150 caracteres.");
+        }
+
         this.tituloPelicula = tituloPelicula.trim();
     }
 
@@ -60,14 +65,32 @@ public abstract class Funcion {
     }
 
     public void setSala(Sala sala) {
+        validarSala(sala);
+        if (this.sala == sala) {
+            return;
+        }
+        sala.registrar(this);
+        if (this.sala != null) {
+            this.sala.quitarFuncion(this);
+        }
+        this.sala = sala;
+    }
+
+    private void validarSala(Sala sala) {
         if (sala == null) {
             throw new IllegalArgumentException("Debe seleccionar una sala.");
         }
         if (numeroEntradasVendidas > sala.getCapacidad()) {
             throw new IllegalArgumentException("No puede elegirse una sala con menor capacidad que el numero de entradas vendidas.");
         }
-        this.sala = sala;
     }
+
+    protected final void registrarEnSala() {
+        sala.registrar(this);
+    }
+
+
+
 
     public void setIdioma(Idioma idioma) {
         if (idioma == null) {
