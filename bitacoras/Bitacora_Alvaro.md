@@ -9,6 +9,12 @@ pendiente: generar metodos mas espeficios en cada controller.
 
 
 
+002b_002:
+1) se implemento colores a la view y view2
+
+
+
+--------------------------------------------------------------------------------------------------------
 
 002b_001: 
 1) se implemento todo el formato de la view y view2 y se termino ese proceso.
