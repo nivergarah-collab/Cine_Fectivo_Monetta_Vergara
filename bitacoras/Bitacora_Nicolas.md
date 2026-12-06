@@ -1,6 +1,5 @@
 Bitacora Nicolas 041222026
 !!!! por definir:
-3) definir todos los toString.
 4) Funcion FINALIZADA: sale de la lista de la sala (libera cupo) pero sigue en la BD y mantiene su sala.
    Queda congelada: no puede cambiar de sala, ni vender, ni avanzar. El DAO carga solo las vigentes.
    Historial de finalizadas: por definir.
@@ -9,6 +8,7 @@ Bitacora Nicolas 041222026
 Pendiente para el siguiente commit: Regla de funcion FINALIZADA.
 
 001_006:
+( b94aa3a 001_006_Modelo_toStrin(),calcularPrecio(), interfaz() ) 
 a) toString() y detalle() completados 
 b) interfaz basica aplicada
 c) calcularValor() implementado

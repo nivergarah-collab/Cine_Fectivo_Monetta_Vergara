@@ -5,185 +5,274 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="nombreColum2" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="682.0" prefWidth="1063.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.Controller">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1063.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.Controller">
    <children>
       <HBox fx:id="inicialBox" prefHeight="100.0" prefWidth="947.0">
          <children>
             <Label alignment="CENTER" prefHeight="102.0" prefWidth="448.0" text="Registro de Funcion Cine Fectivo">
                <font>
                   <Font name="System Bold Italic" size="20.0" />
-               </font></Label>
-            <Button fx:id="cambiarButton" mnemonicParsing="false" onAction="#irAVista2" prefHeight="47.0" prefWidth="145.0" text="Siguente">
+               </font>
+            </Label>
+            <Button fx:id="siguienteButton" mnemonicParsing="false" onAction="#irAVista2" prefHeight="47.0" prefWidth="145.0" text="Siguiente">
                <HBox.margin>
                   <Insets left="250.0" top="25.0" />
-               </HBox.margin></Button>
+               </HBox.margin>
+            </Button>
          </children>
       </HBox>
-      <HBox layoutX="16.0" layoutY="92.0" prefHeight="503.0" prefWidth="1012.0">
+      <HBox layoutX="16.0" layoutY="92.0" prefHeight="560.0" prefWidth="1012.0">
          <children>
-            <VBox prefHeight="503.0" prefWidth="310.0">
+
+            <!-- ============ PANEL IZQUIERDO: formulario de funcion ============ -->
+            <VBox prefHeight="560.0" prefWidth="330.0">
                <children>
-                  <VBox prefHeight="216.0" prefWidth="301.0">
+
+                  <!-- Campos comunes (se pueden bloquear todos juntos con datosFuncionBox) -->
+                  <VBox fx:id="datosFuncionBox" spacing="2.0">
                      <children>
-                        <Label prefHeight="30.0" prefWidth="175.0" text="Nombre del Film:">
-                           <font>
-                              <Font size="15.0" />
-                           </font></Label>
-                        <TextField fx:id="nombreText" />
-                        <Label layoutX="10.0" layoutY="10.0" prefHeight="30.0" prefWidth="175.0" text="Tipo de Funcion: ">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox fx:id="funcionChoice" onAction="#onSeleccionarTipo" prefHeight="21.0" prefWidth="171.0" />
-                        <Label layoutX="10.0" layoutY="65.0" prefHeight="30.0" prefWidth="175.0" text="Sala:">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ComboBox fx:id="salaComboBox" prefHeight="25.0" prefWidth="171.0" />
-                        <Label layoutX="10.0" layoutY="102.0" prefHeight="30.0" prefWidth="175.0" text="Idioma:">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox fx:id="idiomaChoice" layoutX="10.0" layoutY="123.0" onAction="#onSeleccionarIdioma" prefHeight="21.0" prefWidth="171.0" />
-                        <Label layoutX="10.0" layoutY="148.0" prefHeight="30.0" prefWidth="175.0" text="Estado:">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox fx:id="estadoChoice" layoutX="10.0" layoutY="169.0" onAction="#onSeleccionarEstado" prefHeight="21.0" prefWidth="171.0" />
-                     </children></VBox>
-                  <VBox fx:id="popularVbox" prefHeight="173.0" prefWidth="330.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="256.0" text="Funcion Popular" underline="true">
-                           <font>
-                              <Font name="System Bold" size="18.0" />
-                           </font></Label>
-                        <Label layoutX="10.0" layoutY="10.0" prefHeight="31.0" prefWidth="159.0" text="Formato Proyeccion:">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox fx:id="proyeccionChoice" onAction="#onSeleccionarProyeccion" prefHeight="21.0" prefWidth="171.0" />
-                        <Label layoutX="10.0" layoutY="41.0" prefHeight="31.0" prefWidth="159.0" text="Tipo de Pantalla:">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox fx:id="pantallaChoice" layoutX="10.0" layoutY="72.0" onAction="#onSeleccionarPantalla" prefHeight="21.0" prefWidth="171.0" />
-                     </children></VBox>
-                  <VBox fx:id="regularVbox" prefHeight="138.0" prefWidth="330.0">
-                     <children>
-                        <Label prefHeight="31.0" prefWidth="256.0" text="Funcion Regular" underline="true">
-                           <font>
-                              <Font name="System Bold" size="18.0" />
-                           </font>
-                        </Label>
-                        <CheckBox fx:id="descuentoCheckBox" mnemonicParsing="false" prefHeight="37.0" prefWidth="153.0" text="Aplicar Descuento">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </CheckBox>
-                        <CheckBox fx:id="reembolsableCheckBox" layoutX="10.0" layoutY="41.0" mnemonicParsing="false" prefHeight="24.0" prefWidth="149.0" text="Reembolsable">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </CheckBox>
-                     </children></VBox>
-                  <HBox prefHeight="69.0" prefWidth="330.0">
-                     <children>
-                        <Button fx:id="guardarButon" mnemonicParsing="false" prefHeight="33.0" prefWidth="127.0" text="Guardar">
-                           <HBox.margin>
-                              <Insets left="5.0" />
-                           </HBox.margin></Button>
-                        <Button fx:id="limpiarButon" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="127.0" text="Limpiar">
-                           <HBox.margin>
-                              <Insets left="5.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="eliminarButon" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="127.0" text="Eliminar">
-                           <HBox.margin>
-                              <Insets left="5.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="editarButon" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="127.0" text="Editar">
-                           <HBox.margin>
-                              <Insets left="5.0" right="5.0" />
-                           </HBox.margin>
-                        </Button>
+                        <VBox>
+                           <children>
+                              <Label text="Nombre Pelicula:"><font><Font size="15.0" /></font></Label>
+                              <TextField fx:id="nombrePeliculaText" prefWidth="320.0" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Tipo de Funcion:"><font><Font size="15.0" /></font></Label>
+                                    <ChoiceBox fx:id="funcionChoice" onAction="#onSeleccionarTipo" prefHeight="25.0" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Sala:"><font><Font size="15.0" /></font></Label>
+                                    <ComboBox fx:id="salaCombo" prefHeight="25.0" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Idioma:"><font><Font size="15.0" /></font></Label>
+                                    <ChoiceBox fx:id="idiomaChoice" onAction="#onSeleccionarIdioma" prefHeight="25.0" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Duracion (minutos):"><font><Font size="15.0" /></font></Label>
+                                    <TextField fx:id="duracionText" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Entradas Vendidas:"><font><Font size="15.0" /></font></Label>
+                                    <TextField fx:id="entradasVendidasText" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="155.0" />
+                           </children>
+                        </HBox>
                      </children>
+                  </VBox>
+
+                  <!-- Estado: solo lectura + boton para avanzar (fuera de datosFuncionBox a proposito,
+                       asi se puede bloquear el formulario sin bloquear este boton) -->
+                  <VBox fx:id="estadoBox" spacing="2.0">
+                     <children>
+                        <Label text="Estado:"><font><Font size="15.0" /></font></Label>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label fx:id="estadoLabel" prefWidth="110.0" text="Programada">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="avanzarEstadoButton" mnemonicParsing="false" onAction="#onAvanzarEstado" prefHeight="28.0" prefWidth="150.0" text="Iniciar funcion" />
+                           </children>
+                        </HBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="6.0" />
+                     </VBox.margin>
+                  </VBox>
+
+                  <!-- Campos exclusivos de Funcion Popular (el controlador los habilita/deshabilita) -->
+                  <VBox fx:id="popularBox" spacing="2.0">
+                     <children>
+                        <Label text="Funcion Popular" underline="true">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Formato Proyeccion:"><font><Font size="15.0" /></font></Label>
+                                    <ChoiceBox fx:id="proyeccionChoice" onAction="#onSeleccionarProyeccion" prefHeight="25.0" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                              <VBox maxWidth="155.0" prefWidth="155.0">
+                                 <children>
+                                    <Label text="Tipo de Pantalla:"><font><Font size="15.0" /></font></Label>
+                                    <ChoiceBox fx:id="pantallaChoice" onAction="#onSeleccionarPantalla" prefHeight="25.0" prefWidth="155.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox maxWidth="155.0" prefWidth="155.0">
+                           <children>
+                              <Label text="Dias en Cartelera:"><font><Font size="15.0" /></font></Label>
+                              <TextField fx:id="diasCarteleraText" prefWidth="155.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="8.0" />
+                     </VBox.margin>
+                  </VBox>
+
+                  <!-- Campos exclusivos de Funcion Regular (el controlador los habilita/deshabilita) -->
+                  <VBox fx:id="regularBox" spacing="2.0">
+                     <children>
+                        <Label text="Funcion Regular" underline="true">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <HBox spacing="20.0">
+                           <children>
+                              <CheckBox fx:id="descuentoCheck" mnemonicParsing="false" text="Aplicar Descuento">
+                                 <font><Font size="15.0" /></font>
+                              </CheckBox>
+                              <CheckBox fx:id="reembolsableCheck" mnemonicParsing="false" text="Reembolsable">
+                                 <font><Font size="15.0" /></font>
+                              </CheckBox>
+                           </children>
+                        </HBox>
+                        <VBox maxWidth="320.0" prefWidth="320.0">
+                           <children>
+                              <Label text="Entradas Promocionales:"><font><Font size="15.0" /></font></Label>
+                              <TextField fx:id="entradasPromocionalesText" prefWidth="155.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="8.0" />
+                     </VBox.margin>
+                  </VBox>
+
+                  <!-- Botones del formulario (reutilizables: su texto cambia por codigo, ej. Guardar -> Guardar cambios) -->
+                  <HBox fx:id="botonesFuncionBox" spacing="5.0">
+                     <children>
+                        <Button fx:id="guardarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarFuncion" prefHeight="33.0" prefWidth="80.0" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="limpiarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarFuncion" prefHeight="33.0" prefWidth="80.0" text="Limpiar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="editarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarFuncion" prefHeight="33.0" prefWidth="80.0" text="Editar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="eliminarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarFuncion" prefHeight="33.0" prefWidth="80.0" text="Eliminar" HBox.hgrow="ALWAYS" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
                   </HBox>
-               </children></VBox>
-            <VBox prefHeight="538.0" prefWidth="665.0">
+               </children>
+            </VBox>
+
+            <!-- ============ PANEL DERECHO: tabla de funciones y cotizacion ============ -->
+            <VBox prefHeight="560.0" prefWidth="665.0">
                <children>
                   <Label prefHeight="17.0" prefWidth="173.0" text="Registro de Funcion" underline="true">
                      <font>
                         <Font name="System Bold" size="14.0" />
-                     </font></Label>
-                  <TableView fx:id="tableViewFuncion" prefHeight="200.0" prefWidth="200.0">
-                    <columns>
-                      <TableColumn fx:id="tipoColum" prefWidth="127.0" text="Tipo" />
-                      <TableColumn fx:id="nombreColum" prefWidth="129.0" text="Nombre de pelicula" />
-                        <TableColumn fx:id="idiomaColum" prefWidth="127.0" text="Idioma" />
-                        <TableColumn fx:id="estadoColum" prefWidth="122.0" text="Estado" />
-                        <TableColumn fx:id="precioColum" prefWidth="159.0" text="Precio" />
-                    </columns>
+                     </font>
+                  </Label>
+                  <TableView fx:id="funcionTable" prefHeight="200.0" prefWidth="200.0">
+                     <columns>
+                        <TableColumn fx:id="tipoColumn" prefWidth="127.0" text="Tipo" />
+                        <TableColumn fx:id="nombrePeliculaColumn" prefWidth="129.0" text="Nombre Pelicula" />
+                        <TableColumn fx:id="idiomaColumn" prefWidth="127.0" text="Idioma" />
+                        <TableColumn fx:id="estadoColumn" prefWidth="122.0" text="Estado" />
+                        <TableColumn fx:id="precioColumn" prefWidth="159.0" text="Precio" />
+                     </columns>
                   </TableView>
+
+                  <!-- Todo lo que es cotizacion, menos los botones (se puede ocultar con cotizarBox) -->
                   <VBox fx:id="cotizarBox" prefHeight="226.0" prefWidth="665.0">
                      <children>
-                        <Label prefHeight="20.0" prefWidth="417.0" text="Cotizacion Descuento (10%) al ser de mas de 3 funciones" underline="true">
+                        <Label fx:id="cotizarTituloLabel" prefHeight="20.0" prefWidth="640.0" text="Cotizacion Descuento (10%) al ser de mas de 3 funciones" underline="true">
                            <font>
                               <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <TableView fx:id="tableViewCotizar" prefHeight="191.0" prefWidth="465.0">
+                        <TableView fx:id="cotizarTable" prefHeight="150.0" prefWidth="465.0">
                            <columns>
-                              <TableColumn fx:id="idFuncionColum" prefWidth="140.0" text="ID Funcion" />
-                              <TableColumn fx:id="nombreColumCotizacion" prefWidth="143.0" text="Nombre Pelicula" />
-                              <TableColumn fx:id="tipoColumFuncion" prefWidth="191.0" text="Tipo de Funcion" />
-                              <TableColumn fx:id="valorColum" prefWidth="190.0" text="Valor" />
+                              <TableColumn fx:id="idColumn" prefWidth="140.0" text="ID Funcion" />
+                              <TableColumn fx:id="cotizarNombreColumn" prefWidth="143.0" text="Nombre Pelicula" />
+                              <TableColumn fx:id="cotizarTipoColumn" prefWidth="191.0" text="Tipo de Funcion" />
+                              <TableColumn fx:id="valorColumn" prefWidth="190.0" text="Valor" />
                            </columns>
                         </TableView>
                         <GridPane>
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                          </rowConstraints>
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="140.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="26.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="26.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="26.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
                            <children>
-                              <Label alignment="CENTER_RIGHT" prefHeight="22.0" prefWidth="658.0" text="Total Bruto:" />
-                              <Label alignment="CENTER_RIGHT" prefHeight="22.0" prefWidth="662.0" text="descuento:" GridPane.rowIndex="1" />
-                              <Label alignment="CENTER_RIGHT" prefHeight="22.0" prefWidth="671.0" text="Total:" GridPane.rowIndex="2" />
-                              <Label fx:id="BrutoPanel" GridPane.columnIndex="1" />
-                              <Label fx:id="descuentoPanel" layoutX="343.0" layoutY="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label fx:id="totalPanel" layoutX="343.0" layoutY="27.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" text="Total Bruto:" />
+                              <Label alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" text="Descuento:" GridPane.rowIndex="1" />
+                              <Label alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" text="Total:" GridPane.rowIndex="2" />
+                              <Label fx:id="brutoLabel" GridPane.columnIndex="1">
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                              <Label fx:id="descuentoLabel" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                              <Label fx:id="totalLabel" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
                            </children>
                         </GridPane>
                      </children>
                   </VBox>
+
+                  <!-- Botones de cotizacion (quedan fuera de cotizarBox para seguir visibles) -->
                   <HBox prefHeight="69.0" prefWidth="665.0">
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="62.0" prefWidth="183.0" text="Cotizar">
+                        <Button fx:id="cotizarButton" mnemonicParsing="false" onAction="#onCotizar" prefHeight="62.0" prefWidth="183.0" text="Cotizar">
                            <HBox.margin>
                               <Insets left="30.0" right="150.0" />
                            </HBox.margin>
                         </Button>
-                        <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="62.0" prefWidth="176.0" text="Borrar Cotizacion">
+                        <Button fx:id="borrarCotizacionButton" mnemonicParsing="false" onAction="#onBorrarCotizacion" prefHeight="62.0" prefWidth="176.0" text="Borrar Cotizacion">
                            <HBox.margin>
                               <Insets left="100.0" right="30.0" />
                            </HBox.margin>
                         </Button>
                      </children>
                   </HBox>
-               </children></VBox>
-         </children></HBox>
-      <Label fx:id="alertaLabel" layoutX="40.0" layoutY="610.0" prefHeight="53.0" prefWidth="687.0" text="Alerta: " textFill="#f80000" visible="false">
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Label fx:id="alertaFuncionLabel" layoutX="40.0" layoutY="662.0" prefHeight="40.0" prefWidth="900.0" text="Alerta: " textFill="#f80000" visible="false">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
