@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+        <?import javafx.geometry.*?>
+        <?import javafx.scene.control.*?>
+        <?import javafx.scene.layout.*?>
+        <?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="451.0" prefWidth="786.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.Controller2">
    <children>
@@ -17,75 +17,81 @@
             <Button fx:id="volverButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#volverAVista1" prefHeight="43.0" prefWidth="163.0" text="Regresar">
                <HBox.margin>
                   <Insets bottom="10.0" left="150.0" top="25.0" />
-               </HBox.margin></Button>
+               </HBox.margin>
+            </Button>
          </children>
       </HBox>
       <HBox layoutX="8.0" layoutY="73.0" prefHeight="247.0" prefWidth="756.0">
          <children>
+
+            <!-- Formulario de sala -->
             <VBox prefHeight="296.0" prefWidth="308.0">
                <children>
-                  <Label prefHeight="17.0" prefWidth="95.0" text="Nombre sala:">
+                  <Label prefHeight="22.0" text="Nombre Sala:">
                      <font>
                         <Font size="15.0" />
-                     </font></Label>
+                     </font>
+                  </Label>
                   <TextField fx:id="nombreSalaText" prefHeight="25.0" prefWidth="178.0" />
-                  <Label layoutX="10.0" layoutY="10.0" prefHeight="17.0" prefWidth="80.0" text="Capacidad:">
+                  <Label prefHeight="22.0" text="Capacidad:">
                      <font>
                         <Font size="15.0" />
-                     </font></Label>
-                  <TextField fx:id="capacidadText" layoutX="10.0" layoutY="27.0" prefHeight="25.0" prefWidth="178.0" />
-                  <Label layoutX="10.0" layoutY="52.0" prefHeight="21.0" prefWidth="126.0" text="Tipo Pantalla:">
+                     </font>
+                  </Label>
+                  <TextField fx:id="capacidadText" prefHeight="25.0" prefWidth="178.0" />
+                  <Label prefHeight="22.0" text="Tipo Pantalla:">
                      <font>
                         <Font size="15.0" />
-                     </font></Label>
+                     </font>
+                  </Label>
                   <ChoiceBox fx:id="tipoPantallaChoice" prefWidth="150.0" />
-                  <Label layoutX="10.0" layoutY="94.0" prefHeight="17.0" prefWidth="80.0" text="Tipo Sala:">
+                  <Label prefHeight="22.0" text="Tipo Sala:">
                      <font>
                         <Font size="15.0" />
-                     </font></Label>
-                  <ChoiceBox fx:id="tipoSalaChoice" layoutX="10.0" layoutY="111.0" prefWidth="150.0" />
-                  <HBox prefHeight="87.0" prefWidth="235.0">
+                     </font>
+                  </Label>
+                  <ChoiceBox fx:id="tipoSalaChoice" prefWidth="150.0" />
+
+                  <!-- Botones reutilizables: su texto cambia por codigo (ej. Guardar -> Guardar cambios) -->
+                  <HBox spacing="5.0">
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="66.0" text="Guardar">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin></Button>
-                        <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="59.0" text="Limpiar">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin></Button>
-                        <Button layoutX="62.0" layoutY="10.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="55.0" text="Editar">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin></Button>
-                        <Button layoutX="114.0" layoutY="10.0" mnemonicParsing="false" text="Eliminar">
-                           <HBox.margin>
-                              <Insets left="10.0" right="10.0" top="10.0" />
-                           </HBox.margin></Button>
-                     </children></HBox>
+                        <Button fx:id="guardarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarSala" prefHeight="26.0" prefWidth="70.0" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="limpiarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarSala" prefHeight="26.0" prefWidth="70.0" text="Limpiar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="editarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarSala" prefHeight="26.0" prefWidth="70.0" text="Editar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="eliminarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarSala" prefHeight="26.0" prefWidth="70.0" text="Eliminar" HBox.hgrow="ALWAYS" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </HBox>
                </children>
             </VBox>
-            <VBox prefHeight="296.0" prefWidth="423.0">
+
+            <!-- Tabla de salas -->
+            <VBox prefHeight="296.0" prefWidth="448.0">
                <children>
-                  <TableView fx:id="tableViewSala" prefHeight="200.0" prefWidth="388.0">
-                    <columns>
-                      <TableColumn fx:id="nombreColum" prefWidth="75.0" text="Nombre" />
-                      <TableColumn fx:id="capacidadColum" prefWidth="75.0" text="Capacidad" />
-                        <TableColumn fx:id="tipoPantallaColum" prefWidth="88.0" text="tipo Pantalla" />
-                        <TableColumn fx:id="tipoSalaColum" prefWidth="88.0" text="Tipo Sala" />
-                        <TableColumn fx:id="numeroColum" prefWidth="88.0" text="N° Funcion" />
-                    </columns>
+                  <TableView fx:id="salaTable" prefHeight="200.0" prefWidth="448.0">
+                     <columns>
+                        <TableColumn fx:id="nombreSalaColumn" prefWidth="62.0" text="Nombre" />
+                        <TableColumn fx:id="capacidadColumn" prefWidth="82.0" text="Capacidad" />
+                        <TableColumn fx:id="tipoPantallaColumn" prefWidth="118.0" text="Tipo Pantalla" />
+                        <TableColumn fx:id="tipoSalaColumn" prefWidth="76.0" text="Tipo Sala" />
+                        <TableColumn fx:id="funcionesColumn" prefWidth="110.0" text="N° Funciones" />
+                     </columns>
                   </TableView>
-               </children></VBox>
+               </children>
+            </VBox>
          </children>
       </HBox>
       <Label fx:id="funcionLabel" layoutX="21.0" layoutY="322.0" prefHeight="50.0" prefWidth="473.0" text="Funciones: " visible="false">
          <font>
             <Font size="20.0" />
-         </font></Label>
-      <Label fx:id="AlertaLabel2" layoutX="21.0" layoutY="369.0" prefHeight="38.0" prefWidth="473.0" text="Alerta: " textFill="#ff0101" visible="false">
+         </font>
+      </Label>
+      <Label fx:id="alertaSalaLabel" layoutX="21.0" layoutY="369.0" prefHeight="38.0" prefWidth="720.0" text="Alerta: " textFill="#ff0101" visible="false">
          <font>
             <Font size="20.0" />
-         </font></Label>
+         </font>
+      </Label>
    </children>
 </AnchorPane>
