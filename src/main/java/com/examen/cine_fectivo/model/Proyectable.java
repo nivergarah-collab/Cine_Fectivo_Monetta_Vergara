@@ -4,9 +4,4 @@ public interface Proyectable {
 
     boolean paraProyectar();
     boolean paraFinalizar();
-
-
-
-
-
 }

@@ -12,7 +12,7 @@ CREATE TABLE tipo_funcion (
 
 -- 2. Entidad relacionada: Sala (relación 1 a muchos con Funcion)
 CREATE TABLE sala (
-                      codigo VARCHAR(20) PRIMARY KEY,
+                      id INT AUTO_INCREMENT PRIMARY KEY,
                       nombre VARCHAR(100) NOT NULL,
                       capacidad INT NOT NULL,
                       pantalla ENUM('NORMAL', 'FULL') NOT NULL,
@@ -27,7 +27,7 @@ CREATE TABLE funcion (
                          titulo_pelicula VARCHAR(150) NOT NULL,
                          duracion INT NOT NULL,
                          numero_entradas_vendidas INT NOT NULL DEFAULT 0,
-                         codigo_sala VARCHAR(20) NOT NULL,
+                         id_sala INT NOT NULL,
                          idioma ENUM('ESPANOL', 'SUBTITULADA', 'INGLES') NOT NULL,
                          estado ENUM('PROGRAMADA', 'EN_CURSO', 'FINALIZADA') NOT NULL DEFAULT 'PROGRAMADA',
 
@@ -42,7 +42,7 @@ CREATE TABLE funcion (
                          dias_en_cartelera INT NULL,
 
                          CONSTRAINT fk_funcion_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_funcion(id),
-                         CONSTRAINT fk_funcion_sala FOREIGN KEY (codigo_sala) REFERENCES sala(codigo) ON DELETE RESTRICT,
+                         CONSTRAINT fk_funcion_sala FOREIGN KEY (id_sala) REFERENCES sala(id) ON DELETE RESTRICT,
                          CONSTRAINT chk_funcion_duracion CHECK (duracion BETWEEN 60 AND 240),
                          CONSTRAINT chk_entradas_promo CHECK (entradas_promocionales IS NULL OR entradas_promocionales BETWEEN 0 AND 5),
                          CONSTRAINT chk_dias_cartelera CHECK (dias_en_cartelera IS NULL OR dias_en_cartelera BETWEEN 14 AND 60)
@@ -56,25 +56,25 @@ INSERT INTO tipo_funcion (id, nombre) VALUES
                                           (1, 'Función Regular'),
                                           (2, 'Función Popular');
 
-INSERT INTO sala (codigo, nombre, capacidad, pantalla, tipo_sala) VALUES
-                                                                                            ('SALA-01', 'Sala Familiar Norte', 120, 'NORMAL', 'REGULAR'),
-                                                                                            ('SALA-02', 'Sala Mega Full', 200, 'FULL', 'REGULAR'),
-                                                                                            ('SALA-03', 'Sala Efectivo VIP', 45, 'FULL', 'VIP');
+INSERT INTO sala (nombre, capacidad, pantalla, tipo_sala) VALUES
+                                                                                            ( 'Sala Familiar Norte', 120, 'NORMAL', 'REGULAR'),
+                                                                                            ( 'Sala Mega Full', 200, 'FULL', 'REGULAR'),
+                                                                                            ( 'Sala Efectivo VIP', 45, 'FULL', 'VIP');
 
 -- Ejemplos de funciones precargadas
 INSERT INTO funcion (
-    id_tipo, titulo_pelicula, duracion, numero_entradas_vendidas, codigo_sala, idioma, estado,
+    id_tipo, titulo_pelicula, duracion, numero_entradas_vendidas, id_sala, idioma, estado,
     aplica_descuento, puede_reembolsarse, entradas_promocionales
 ) VALUES (
-             1, 'Mi Vecino Totoro', 95, 40, 'SALA-01', 'ESPANOL', 'PROGRAMADA',
+             1, 'Mi Vecino Totoro', 95, 40, '1', 'ESPANOL', 'PROGRAMADA',
              false, false, 3
          );
 
 INSERT INTO funcion (
-    id_tipo, titulo_pelicula, duracion, numero_entradas_vendidas, codigo_sala, idioma, estado,
+    id_tipo, titulo_pelicula, duracion, numero_entradas_vendidas, id_sala, idioma, estado,
     formato, tipo_pantalla, dias_en_cartelera
 ) VALUES (
-             2, 'Duna: Parte Dos', 166, 30, 'SALA-03', 'SUBTITULADA', 'PROGRAMADA',
+             2, 'Duna: Parte Dos', 166, 30, '3', 'SUBTITULADA', 'PROGRAMADA',
              '3D', 'FULL', 21
          );
 
