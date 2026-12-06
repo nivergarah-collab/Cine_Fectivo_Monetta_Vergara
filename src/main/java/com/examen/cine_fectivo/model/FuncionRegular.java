@@ -1,9 +1,13 @@
 package com.examen.cine_fectivo.model;
 
+import com.examen.cine_fectivo.model.enums.EstadoFuncion;
 import com.examen.cine_fectivo.model.enums.Idioma;
+import com.examen.cine_fectivo.model.enums.TipoSala;
 
 public class FuncionRegular extends Funcion implements Proyectable{
-
+    private static final int PRECIO_BASE = 3500;
+    private static final int DESCUENTO_SALA_NORMAL = 1000;
+    private static final int DESCUENTO_SALA_VIP = 500;
 
     private boolean aplicaDescuento;
     private boolean puedeReembolsarse;
@@ -20,13 +24,22 @@ public class FuncionRegular extends Funcion implements Proyectable{
     //Override
     @Override
     public boolean paraProyectar() {
-        return false;
+        return getEstado() == EstadoFuncion.PROGRAMADA;
     }
 
     @Override
     public boolean paraFinalizar() {
-        return false;
+        return getEstado() == EstadoFuncion.EN_CURSO;
     }
+    @Override
+    public int calcularValor() {
+        int valor = PRECIO_BASE;
+        if (aplicaDescuento) {
+            valor -= (getSala().getTipoSala() == TipoSala.VIP) ? DESCUENTO_SALA_VIP : DESCUENTO_SALA_NORMAL;
+        }
+        return valor;
+    }
+
 
     @Override
     public void setNumeroEntradasVendidas(int numeroEntradasVendidas) {
@@ -35,6 +48,11 @@ public class FuncionRegular extends Funcion implements Proyectable{
         }
         super.setNumeroEntradasVendidas(numeroEntradasVendidas);
     }
+
+
+
+
+
 
     @Override
     public void setSala(Sala sala) {
@@ -84,6 +102,31 @@ public class FuncionRegular extends Funcion implements Proyectable{
     public int getEntradasPromocionales() {
         return entradasPromocionales;
     }
+
+
+
+
+
+
+
+
+    @Override
+    public String toString() {
+        return "[Regular] " + super.toString();
+    }
+
+    @Override
+    public String detalle() {
+        return super.detalle() + "\n"
+                + "Tipo: Funcion regular\n"
+                + "Aplica descuento: " + (isAplicaDescuento() ? "Si" : "No") + "\n"
+                + "Se puede reembolsar: " + (isPuedeReembolsarse() ? "Si" : "No") + "\n"
+                + "Entradas promocionales: " + getEntradasPromocionales();
+    }
+
+
+
+
 }
 
 

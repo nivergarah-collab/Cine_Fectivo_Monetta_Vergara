@@ -1,19 +1,23 @@
 Bitacora Nicolas 041222026
 !!!! por definir:
 3) definir todos los toString.
-4) Una finalizada debe liberar el espacio de la Sala. evaluar si guardar el nombre guardarla como registro en la bd
-5) realmente queremos que una funcion tenga que tener Sala NOT NULL?
+4) Funcion FINALIZADA: sale de la lista de la sala (libera cupo) pero sigue en la BD y mantiene su sala.
+   Queda congelada: no puede cambiar de sala, ni vender, ni avanzar. El DAO carga solo las vigentes.
+   Historial de finalizadas: por definir.
 !!!!!
 
-Pendiente para el siguiente commit: toString (Sala, Funcion), paraProyectar/paraFinalizar, regla de funcion
-FINALIZADA, calculador de precios, interfaz.
+Pendiente para el siguiente commit: Regla de funcion FINALIZADA.
 
-
+001_006:
+a) toString() y detalle() completados 
+b) interfaz basica aplicada
+c) calcularValor() implementado
 
 001_005:
+(9439e4f)
 a) Se soluciono problemas del la relacion 1:N salas:funcion
    Se opto de 4 metodos. Para la creacion de una funcion se usa validar() y this.sala = sala en el constructor del padre
-   Y el constructor de los hijos usa al final registrarEnSala() que llame al metodo de paquete sala.registrar()
+   Y el constructor de los hijos usa al final registrarEnSala() que llama al metodo de paquete sala.registrar()
 
   Fuera la creacion de instancia, agregarFuncion() delega su trabajo a setSala().
 

@@ -144,4 +144,22 @@ public class Sala {
 
 
 
+    @Override
+    public String toString() {
+        return nombre + " (" + getCodigo() + ")";
+    }
+
+    public String detalle() {
+        return getCodigo() + " - " + nombre + "\n"
+                + "Capacidad: " + capacidad + " asientos\n"
+                + "Pantalla: " + pantalla + "\n"
+                + "Tipo de sala: " + tipoSala + "\n"
+                + "Funciones: " + funciones.size() + " de 8";
+    }
+
+
+
+
+
+
 }
