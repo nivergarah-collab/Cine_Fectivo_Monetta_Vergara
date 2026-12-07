@@ -34,7 +34,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class Controller {
+public class MainController {
 
     public static final String FUNCION_POPULAR = "funcion popular";
     public static final String FUNCION_REGULAR = "funcion regular";
@@ -148,6 +148,10 @@ public class Controller {
     public Label totalLabel;
     @FXML
     public Button cotizarButton;
+
+    @FXML
+    public Button borrarElementoButton;
+
     @FXML
     public Button borrarCotizacionButton;
 
@@ -367,12 +371,15 @@ public class Controller {
         this.cotizarBox.setVisible(hayCotizacion);
         this.cotizarBox.setManaged(hayCotizacion);
         this.borrarCotizacionButton.setDisable(!hayCotizacion);
+        this.borrarElementoButton.setDisable(!hayCotizacion);
     }
+
+
 
     @FXML
     private void irAVista2(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/view2.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/sala-view.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
@@ -602,6 +609,11 @@ public class Controller {
             return;
         }
 
+        if (seleccionada.getEstado() == EstadoFuncion.FINALIZADA) {
+            setAlerta("No se puede editar una funcion que ya esta finalizada.", true);
+            return;
+        }
+
         this.funcionEditando = seleccionada;
         this.nombrePeliculaText.setText(seleccionada.getTituloPelicula());
         this.salaCombo.setValue(seleccionada.getSala());
@@ -635,7 +647,6 @@ public class Controller {
         actualizarPanelEstado(seleccionada);
         setAlerta("Editando funcion: " + seleccionada.getTituloPelicula(), false);
     }
-
     @FXML
     private void onEliminarFuncion() {
         Funcion seleccionada = this.funcionTable.getSelectionModel().getSelectedItem();
@@ -684,5 +695,17 @@ public class Controller {
         COTIZACION.clear();
         actualizarCotizacion();
         setAlerta("Cotizacion limpiada.", false);
+    }
+
+    @FXML
+    private void onBorrarElementoCotizacion() {
+        Funcion seleccionada = this.cotizarTable.getSelectionModel().getSelectedItem();
+        if(seleccionada == null) {
+            setAlerta("Seleccione una funcion de la tabla para eliminar.", true);
+            return;
+        }
+        COTIZACION.remove(seleccionada);
+        actualizarCotizacion();
+        setAlerta("Funcion quitada de la cotizacion.", false);
     }
 }

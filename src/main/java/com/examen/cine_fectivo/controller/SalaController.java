@@ -21,7 +21,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class Controller2 {
+public class SalaController {
 
     private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
     private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
@@ -51,7 +51,7 @@ public class Controller2 {
 
     @FXML
     void initialize() {
-        Controller.inicializarDatosEjemplo();
+        MainController.inicializarDatosEjemplo();
 
         // Llenar listas con los enums (usan toString())
         this.tipoPantallaChoice.getItems().setAll(TipoPantalla.values());
@@ -72,7 +72,7 @@ public class Controller2 {
                 new SimpleStringProperty(String.valueOf(data.getValue().getTipoSala())));
         this.funcionesColumn.setCellValueFactory(data ->
                 new SimpleIntegerProperty(data.getValue().getFunciones().size()).asObject());
-        this.salaTable.setItems(Controller.SALAS);
+        this.salaTable.setItems(MainController.SALAS);
 
         this.salaTable.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) ->
                 actualizarResumenFunciones(actual));
@@ -138,7 +138,7 @@ public class Controller2 {
     @FXML
     private void volverAVista1(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/view.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/main-view.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
@@ -157,8 +157,8 @@ public class Controller2 {
 
             if (this.salaEditando == null) {
                 Sala nueva = new Sala(nombre, capacidad, pantalla, tipoSala);
-                nueva.setId(Controller.generarIdSala());
-                Controller.SALAS.add(nueva);
+                nueva.setId(MainController.generarIdSala());
+                MainController.SALAS.add(nueva);
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Sala creada correctamente.", false);
             } else {
@@ -237,7 +237,7 @@ public class Controller2 {
             return;
         }
 
-        Controller.SALAS.remove(seleccionada);
+        MainController.SALAS.remove(seleccionada);
         if (this.salaEditando == seleccionada) {
             limpiarFormularioSinBorrarAlerta();
         } else {
