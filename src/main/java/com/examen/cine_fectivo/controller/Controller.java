@@ -1,6 +1,19 @@
 package com.examen.cine_fectivo.controller;
 
 import com.examen.cine_fectivo.model.Funcion;
+import com.examen.cine_fectivo.model.FuncionPopular;
+import com.examen.cine_fectivo.model.FuncionRegular;
+import com.examen.cine_fectivo.model.Proyectable;
+import com.examen.cine_fectivo.model.Sala;
+import com.examen.cine_fectivo.model.enums.EstadoFuncion;
+import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
+import com.examen.cine_fectivo.model.enums.Idioma;
+import com.examen.cine_fectivo.model.enums.TipoPantalla;
+import com.examen.cine_fectivo.model.enums.TipoSala;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,69 +39,346 @@ public class Controller {
     public static final String FUNCION_POPULAR = "funcion popular";
     public static final String FUNCION_REGULAR = "funcion regular";
 
-    @FXML public Button siguienteButton;
-    @FXML public Label alertaFuncionLabel;
+    // Constantes de texto que guardan estilo JavaFX para cambiar apariencia de las alertas
+    private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
+    private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
 
-    @FXML public VBox datosFuncionBox;
-    @FXML public TextField nombrePeliculaText;
-    @FXML public ChoiceBox<String> funcionChoice;
-    @FXML public ComboBox<String> salaCombo;
-    @FXML public ChoiceBox<String> idiomaChoice;
-    @FXML public TextField duracionText;
-    @FXML public TextField entradasVendidasText;
+    // Datos que suplen el DAO (borrar o cambiar cuando se implemente)
+    public static final ObservableList<Sala> SALAS = FXCollections.observableArrayList();
+    public static final ObservableList<Funcion> FUNCIONES = FXCollections.observableArrayList();
+    public static final ObservableList<Funcion> COTIZACION = FXCollections.observableArrayList();
 
-    @FXML public VBox estadoBox;
-    @FXML public Label estadoLabel;
-    @FXML public Button avanzarEstadoButton;
+    private static int siguienteIdSala = 1;
+    private static int siguienteIdFuncion = 1;
+    private static boolean datosInicializados = false;
 
-    @FXML public VBox popularBox;
-    @FXML public ChoiceBox<String> proyeccionChoice;
-    @FXML public ChoiceBox<String> pantallaChoice;
-    @FXML public TextField diasCarteleraText;
+    // --------------------------------------------------------------------------------------------------
 
-    @FXML public VBox regularBox;
-    @FXML public CheckBox descuentoCheck;
-    @FXML public CheckBox reembolsableCheck;
-    @FXML public TextField entradasPromocionalesText;
+    private Funcion funcionEditando;
 
-    @FXML public HBox botonesFuncionBox;
-    @FXML public Button guardarFuncionButton;
-    @FXML public Button limpiarFuncionButton;
-    @FXML public Button editarFuncionButton;
-    @FXML public Button eliminarFuncionButton;
+    // Implementacion de interfaz
+    @FXML
+    public Button siguienteButton;
+    @FXML
+    public Label alertaFuncionLabel;
 
-    @FXML public TableView<Funcion> funcionTable;
-    @FXML public TableColumn<Funcion, String> tipoColumn;
-    @FXML public TableColumn<Funcion, String> nombrePeliculaColumn;
-    @FXML public TableColumn<Funcion, String> idiomaColumn;
-    @FXML public TableColumn<Funcion, String> estadoColumn;
-    @FXML public TableColumn<Funcion, String> precioColumn;
+    @FXML
+    public VBox datosFuncionBox;
+    @FXML
+    public TextField nombrePeliculaText;
+    @FXML
+    public ChoiceBox<String> funcionChoice;
+    @FXML
+    public ComboBox<Sala> salaCombo;
+    @FXML
+    public ChoiceBox<Idioma> idiomaChoice;
+    @FXML
+    public TextField duracionText;
+    @FXML
+    public TextField entradasVendidasText;
 
-    @FXML public VBox cotizarBox;
-    @FXML public Label cotizarTituloLabel;
-    @FXML public TableView<Funcion> cotizarTable;
-    @FXML public TableColumn<Funcion, Integer> idColumn;
-    @FXML public TableColumn<Funcion, String> cotizarNombreColumn;
-    @FXML public TableColumn<Funcion, String> cotizarTipoColumn;
-    @FXML public TableColumn<Funcion, Integer> valorColumn;
-    @FXML public Label brutoLabel;
-    @FXML public Label descuentoLabel;
-    @FXML public Label totalLabel;
-    @FXML public Button cotizarButton;
-    @FXML public Button borrarCotizacionButton;
+    @FXML
+    public VBox estadoBox;
+    @FXML
+    public Label estadoLabel;
+    @FXML
+    public Button avanzarEstadoButton;
+
+    @FXML
+    public VBox popularBox;
+    @FXML
+    public ChoiceBox<FormatoProyeccion> proyeccionChoice;
+    @FXML
+    public ChoiceBox<TipoPantalla> pantallaChoice;
+    @FXML
+    public TextField diasCarteleraText;
+
+    @FXML
+    public VBox regularBox;
+    @FXML
+    public CheckBox descuentoCheck;
+    @FXML
+    public CheckBox reembolsableCheck;
+    @FXML
+    public TextField entradasPromocionalesText;
+
+    @FXML
+    public HBox botonesFuncionBox;
+    @FXML
+    public Button guardarFuncionButton;
+    @FXML
+    public Button limpiarFuncionButton;
+    @FXML
+    public Button editarFuncionButton;
+    @FXML
+    public Button eliminarFuncionButton;
+
+    @FXML
+    public TableView<Funcion> funcionTable;
+    @FXML
+    public TableColumn<Funcion, String> tipoColumn;
+    @FXML
+    public TableColumn<Funcion, String> nombrePeliculaColumn;
+    @FXML
+    public TableColumn<Funcion, String> idiomaColumn;
+    @FXML
+    public TableColumn<Funcion, String> estadoColumn;
+    @FXML
+    public TableColumn<Funcion, String> precioColumn;
+
+    @FXML
+    public VBox cotizarBox;
+    @FXML
+    public Label cotizarTituloLabel;
+    @FXML
+    public TableView<Funcion> cotizarTable;
+    @FXML
+    public TableColumn<Funcion, Integer> idColumn;
+    @FXML
+    public TableColumn<Funcion, String> cotizarNombreColumn;
+    @FXML
+    public TableColumn<Funcion, String> cotizarTipoColumn;
+    @FXML
+    public TableColumn<Funcion, Integer> valorColumn;
+    @FXML
+    public Label brutoLabel;
+    @FXML
+    public Label descuentoLabel;
+    @FXML
+    public Label totalLabel;
+    @FXML
+    public Button cotizarButton;
+    @FXML
+    public Button borrarCotizacionButton;
+
+    // Esto tambien se borra cuando el DAO quede implementado
+
+    public static int generarIdSala() {
+        return siguienteIdSala++;
+    }
+
+    public static int generarIdFuncion() {
+        return siguienteIdFuncion++;
+    }
+
+    public static void inicializarDatosEjemplo() {
+        if (datosInicializados) {
+            return;
+        }
+        datosInicializados = true;
+
+        Sala salaNormal = new Sala("Sala 1", 80, TipoPantalla.NORMAL, TipoSala.REGULAR);
+        salaNormal.setId(generarIdSala());
+
+        Sala salaVip = new Sala("Sala VIP Full", 50, TipoPantalla.FULL, TipoSala.VIP);
+        salaVip.setId(generarIdSala());
+
+        Sala salaGrande = new Sala("Sala 3", 120, TipoPantalla.FULL, TipoSala.REGULAR);
+        salaGrande.setId(generarIdSala());
+
+        SALAS.addAll(salaNormal, salaVip, salaGrande);
+
+        Funcion f1 = new FuncionPopular(
+                "Dune: Parte Dos", 166, 30, salaVip,
+                Idioma.SUBTITULADA, FormatoProyeccion.FORMATO_3D, TipoPantalla.FULL, 30
+        );
+        f1.setId(generarIdFuncion());
+
+        Funcion f2 = new FuncionPopular(
+                "Intensamente 2", 96, 45, salaNormal,
+                Idioma.ESPANOL, FormatoProyeccion.FORMATO_2D, TipoPantalla.NORMAL, 21
+        );
+        f2.setId(generarIdFuncion());
+
+        Funcion f3 = new FuncionRegular(
+                "El Padrino", 175, 20, salaNormal,
+                Idioma.SUBTITULADA, true, true, 3
+        );
+        f3.setId(generarIdFuncion());
+
+        Funcion f4 = new FuncionRegular(
+                "Interestelar", 169, 15, salaVip,
+                Idioma.INGLES, true, false, 2
+        );
+        f4.setId(generarIdFuncion());
+
+        FUNCIONES.addAll(f1, f2, f3, f4);
+    }
+
+    // ---------------------------------------------------------------------------------------------------
 
     @FXML
     void initialize() {
-        this.funcionChoice.getItems().addAll(FUNCION_POPULAR, FUNCION_REGULAR);
+        inicializarDatosEjemplo();
+
+        // Llenar controles con opciones y enums (usan toString())
+        this.funcionChoice.getItems().setAll(FUNCION_POPULAR, FUNCION_REGULAR);
+        this.idiomaChoice.getItems().setAll(Idioma.values());
+        this.proyeccionChoice.getItems().setAll(FormatoProyeccion.values());
+        this.pantallaChoice.getItems().setAll(TipoPantalla.values());
+        this.salaCombo.setItems(SALAS);
+
+        // Configurar alerta inicial oculta
+        this.alertaFuncionLabel.setWrapText(true);
+        limpiarAlerta();
+
+        // Configurar tablas en memoria
+        configurarTablas();
+
+        // Actualizar controles de estado al seleccionar fila en funcionTable
+        this.funcionTable.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
+            if (this.funcionEditando == null) {
+                actualizarPanelEstado(actual);
+            }
+        });
+
+        // Estado inicial del formulario y de la cotizacion
         this.seleccionarTipo(null);
+        actualizarModoFormulario();
+        actualizarPanelEstado(null);
+        actualizarCotizacion();
+    }
+
+    private void configurarTablas() {
+        this.tipoColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(obtenerTipoTexto(data.getValue())));
+        this.nombrePeliculaColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getTituloPelicula()));
+        this.idiomaColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(String.valueOf(data.getValue().getIdioma())));
+        this.estadoColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(String.valueOf(data.getValue().getEstado())));
+        this.precioColumn.setCellValueFactory(data ->
+                new SimpleStringProperty("$" + data.getValue().calcularValor()));
+        this.funcionTable.setItems(FUNCIONES);
+
+        this.idColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getId()).asObject());
+        this.cotizarNombreColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getTituloPelicula()));
+        this.cotizarTipoColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(obtenerTipoTexto(data.getValue())));
+        this.valorColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().calcularValor()).asObject());
+        this.cotizarTable.setItems(COTIZACION);
+    }
+
+    private void setAlerta(String mensaje, boolean esError) {
+        if (mensaje == null || mensaje.isBlank()) {
+            limpiarAlerta();
+            return;
+        }
+        this.alertaFuncionLabel.setText(mensaje);
+        this.alertaFuncionLabel.setStyle(esError ? ESTILO_ERROR : ESTILO_EXITO);
+        this.alertaFuncionLabel.setVisible(true);
+        this.alertaFuncionLabel.setManaged(true);
+    }
+
+    private void limpiarAlerta() {
+        this.alertaFuncionLabel.setText("");
+        this.alertaFuncionLabel.setVisible(false);
+        this.alertaFuncionLabel.setManaged(false);
+    }
+
+    private int leerEntero(TextField campo, String nombreCampo) {
+        String texto = campo.getText() == null ? "" : campo.getText().trim();
+        if (texto.isEmpty()) {
+            throw new IllegalArgumentException("El campo '" + nombreCampo + "' es obligatorio y debe ser un numero entero.");
+        }
+        try {
+            return Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El campo '" + nombreCampo + "' debe contener un numero entero valido.");
+        }
+    }
+
+    private <T> T requerirSeleccion(T valor, String nombreCampo) {
+        if (valor == null) {
+            throw new IllegalArgumentException("Debe seleccionar una opcion para '" + nombreCampo + "'.");
+        }
+        return valor;
+    }
+
+    private <E extends Enum<E>> E resolverEnum(Object valor, Class<E> enumClass, String nombreCampo) {
+        if (valor == null) {
+            throw new IllegalArgumentException("El campo '" + nombreCampo + "' no tiene un valor valido.");
+        }
+        if (enumClass.isInstance(valor)) {
+            return enumClass.cast(valor);
+        }
+        String limpio = String.valueOf(valor).trim();
+        if (limpio.isEmpty()) {
+            throw new IllegalArgumentException("El campo '" + nombreCampo + "' no tiene un valor valido.");
+        }
+        for (E constante : enumClass.getEnumConstants()) {
+            if (constante.name().equalsIgnoreCase(limpio) || constante.toString().equalsIgnoreCase(limpio)) {
+                return constante;
+            }
+        }
+        throw new IllegalArgumentException("Valor no valido para '" + nombreCampo + "': " + limpio);
+    }
+
+    private String obtenerTipoTexto(Funcion funcion) {
+        return (funcion instanceof FuncionPopular) ? "Popular" : "Regular";
+    }
+
+    private void actualizarModoFormulario() {
+        boolean editando = this.funcionEditando != null;
+        this.funcionChoice.setDisable(editando);
+        this.guardarFuncionButton.setText(editando ? "Actualizar" : "Guardar");
+        this.limpiarFuncionButton.setText(editando ? "Cancelar" : "Limpiar");
+    }
+
+    private void actualizarPanelEstado(Funcion funcion) {
+        if (funcion == null) {
+            this.estadoLabel.setText(EstadoFuncion.PROGRAMADA.toString());
+            this.avanzarEstadoButton.setText("Iniciar funcion");
+            this.avanzarEstadoButton.setDisable(true);
+            return;
+        }
+        this.estadoLabel.setText(String.valueOf(funcion.getEstado()));
+        if (funcion instanceof Proyectable p && p.paraProyectar()) {
+            this.avanzarEstadoButton.setText("Iniciar funcion");
+            this.avanzarEstadoButton.setDisable(false);
+        } else if (funcion instanceof Proyectable p && p.paraFinalizar()) {
+            this.avanzarEstadoButton.setText("Finalizar funcion");
+            this.avanzarEstadoButton.setDisable(false);
+        } else {
+            this.avanzarEstadoButton.setText("Finalizada");
+            this.avanzarEstadoButton.setDisable(true);
+        }
+    }
+
+    private void actualizarCotizacion() {
+        int bruto = 0;
+        for (Funcion f : COTIZACION) {
+            bruto += f.calcularValor();
+        }
+        int descuento = (COTIZACION.size() > 3) ? (int) Math.round(bruto * 0.10) : 0;
+        int total = bruto - descuento;
+
+        this.brutoLabel.setText("$" + bruto);
+        this.descuentoLabel.setText(descuento > 0 ? "-$" + descuento + " (10%)" : "$0");
+        this.totalLabel.setText("$" + total);
+
+        this.cotizarTable.refresh();
+
+        boolean hayCotizacion = !COTIZACION.isEmpty();
+        this.cotizarBox.setVisible(hayCotizacion);
+        this.cotizarBox.setManaged(hayCotizacion);
+        this.borrarCotizacionButton.setDisable(!hayCotizacion);
     }
 
     @FXML
-    private void irAVista2(ActionEvent event) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/view2.fxml"));
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.show();
+    private void irAVista2(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/com/examen/cine_fectivo/view2.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            setAlerta("No se pudo abrir la vista de salas.", true);
+        }
     }
 
     @FXML
@@ -103,6 +393,7 @@ public class Controller {
 
     @FXML
     private void onSeleccionarIdioma() {
+        //candidato a elimirar
     }
 
     @FXML
@@ -115,29 +406,283 @@ public class Controller {
 
     @FXML
     private void onAvanzarEstado() {
+        Funcion objetivo = this.funcionEditando != null
+                ? this.funcionEditando
+                : this.funcionTable.getSelectionModel().getSelectedItem();
+
+        if (objetivo == null) {
+            setAlerta("Seleccione una funcion para avanzar su estado.", true);
+            return;
+        }
+
+        try {
+            if (objetivo instanceof Proyectable p && (p.paraProyectar() || p.paraFinalizar())) {
+                objetivo.avanzarEstado();
+                this.funcionTable.refresh();
+                actualizarPanelEstado(objetivo);
+                setAlerta("Estado actualizado a: " + objetivo.getEstado(), false);
+            } else {
+                setAlerta("La funcion ya finalizo; no puede avanzar de estado.", true);
+            }
+        } catch (IllegalArgumentException e) {
+            setAlerta(e.getMessage(), true);
+        }
     }
 
     @FXML
     private void onGuardarFuncion() {
+        try {
+            String tipo = requerirSeleccion(this.funcionChoice.getValue(), "Tipo de Funcion");
+            String titulo = this.nombrePeliculaText.getText();
+            Sala sala = requerirSeleccion(this.salaCombo.getValue(), "Sala");
+            Idioma idioma = requerirSeleccion(this.idiomaChoice.getValue(), "Idioma");
+            int duracion = leerEntero(this.duracionText, "Duracion");
+            int vendidas = leerEntero(this.entradasVendidasText, "Entradas vendidas");
+
+            if (this.funcionEditando == null) {
+                Funcion nueva = crearFuncionDesdeFormulario(tipo, titulo, duracion, vendidas, sala, idioma);
+                nueva.setId(generarIdFuncion());
+                FUNCIONES.add(nueva);
+                limpiarFormularioSinBorrarAlerta();
+                setAlerta("Funcion guardada correctamente.", false);
+            } else {
+                actualizarFuncionEditando(titulo, duracion, vendidas, sala, idioma);
+                this.funcionTable.refresh();
+                actualizarCotizacion();
+                limpiarFormularioSinBorrarAlerta();
+                setAlerta("Funcion actualizada correctamente.", false);
+            }
+        } catch (IllegalArgumentException e) {
+            setAlerta(e.getMessage(), true);
+        }
+    }
+
+    private Funcion crearFuncionDesdeFormulario(String tipo, String titulo, int duracion, int vendidas, Sala sala, Idioma idioma) {
+        if (FUNCION_POPULAR.equals(tipo)) {
+            FormatoProyeccion formato = requerirSeleccion(this.proyeccionChoice.getValue(), "Formato Proyeccion");
+            TipoPantalla pantalla = requerirSeleccion(this.pantallaChoice.getValue(), "Tipo de Pantalla");
+            int dias = leerEntero(this.diasCarteleraText, "Dias en cartelera");
+            return new FuncionPopular(titulo, duracion, vendidas, sala, idioma, formato, pantalla, dias);
+        }
+        if (FUNCION_REGULAR.equals(tipo)) {
+            boolean aplicaDescuento = this.descuentoCheck.isSelected();
+            boolean puedeReembolsarse = this.reembolsableCheck.isSelected();
+            int promocionales = leerEntero(this.entradasPromocionalesText, "Entradas promocionales");
+            return new FuncionRegular(titulo, duracion, vendidas, sala, idioma, aplicaDescuento, puedeReembolsarse, promocionales);
+        }
+        throw new IllegalArgumentException("Tipo de funcion no valido.");
+    }
+
+    private void actualizarFuncionEditando(String titulo, int duracion, int vendidas, Sala salaNueva, Idioma idioma) {
+        Sala salaAnterior = this.funcionEditando.getSala();
+
+        // Si cambia de sala, validamos creando una nueva instancia para evitar bloqueos cruzados de pantalla/capacidad
+        if (salaNueva != salaAnterior) {
+            String tipo = (this.funcionEditando instanceof FuncionPopular) ? FUNCION_POPULAR : FUNCION_REGULAR;
+            Funcion reemplazo = crearFuncionDesdeFormulario(tipo, titulo, duracion, vendidas, salaNueva, idioma);
+            reemplazo.setId(this.funcionEditando.getId());
+            reemplazo.setEstado(this.funcionEditando.getEstado());
+
+            salaAnterior.quitarFuncion(this.funcionEditando);
+
+            int idxFunc = FUNCIONES.indexOf(this.funcionEditando);
+            if (idxFunc >= 0) {
+                FUNCIONES.set(idxFunc, reemplazo);
+            }
+            int idxCot = COTIZACION.indexOf(this.funcionEditando);
+            if (idxCot >= 0) {
+                COTIZACION.set(idxCot, reemplazo);
+            }
+            return;
+        }
+        // Misma sala: actualizacion in-place con respaldo ante cualquier IllegalArgumentException
+        if (this.funcionEditando instanceof FuncionPopular fp) {
+            String tituloAnt = fp.getTituloPelicula();
+            int duracionAnt = fp.getDuracion();
+            int vendidasAnt = fp.getNumeroEntradasVendidas();
+            Idioma idiomaAnt = resolverEnum(fp.getIdioma(), Idioma.class, "Idioma");
+            FormatoProyeccion formatoAnt = resolverEnum(fp.getFormato(), FormatoProyeccion.class, "Formato Proyeccion");
+            TipoPantalla pantallaAnt = resolverEnum(fp.getTipoPantalla(), TipoPantalla.class, "Tipo de Pantalla");
+            int diasAnt = fp.getDiasEnCartelera();
+
+            try {
+                FormatoProyeccion formato = requerirSeleccion(this.proyeccionChoice.getValue(), "Formato Proyeccion");
+                TipoPantalla pantalla = requerirSeleccion(this.pantallaChoice.getValue(), "Tipo de Pantalla");
+                int dias = leerEntero(this.diasCarteleraText, "Dias en cartelera");
+
+                fp.setTituloPelicula(titulo);
+                fp.setDuracion(duracion);
+                fp.setNumeroEntradasVendidas(vendidas);
+                fp.setIdioma(idioma);
+                fp.setFormato(formato);
+                fp.setTipoPantalla(pantalla);
+                fp.setDiasEnCartelera(dias);
+            } catch (IllegalArgumentException e) {
+                fp.setTituloPelicula(tituloAnt);
+                fp.setDuracion(duracionAnt);
+                fp.setNumeroEntradasVendidas(vendidasAnt);
+                fp.setIdioma(idiomaAnt);
+                fp.setFormato(formatoAnt);
+                fp.setTipoPantalla(pantallaAnt);
+                fp.setDiasEnCartelera(diasAnt);
+                throw e;
+            }
+        } else if (this.funcionEditando instanceof FuncionRegular fr) {
+            String tituloAnt = fr.getTituloPelicula();
+            int duracionAnt = fr.getDuracion();
+            int vendidasAnt = fr.getNumeroEntradasVendidas();
+            Idioma idiomaAnt = resolverEnum(fr.getIdioma(), Idioma.class, "Idioma");
+            boolean descuentoAnt = fr.isAplicaDescuento();
+            boolean reembolsoAnt = fr.isPuedeReembolsarse();
+            int promoAnt = fr.getEntradasPromocionales();
+
+            try {
+                boolean aplicaDescuento = this.descuentoCheck.isSelected();
+                boolean puedeReembolsarse = this.reembolsableCheck.isSelected();
+                int promocionales = leerEntero(this.entradasPromocionalesText, "Entradas promocionales");
+
+                fr.setTituloPelicula(titulo);
+                fr.setDuracion(duracion);
+                fr.setIdioma(idioma);
+                fr.setAplicaDescuento(aplicaDescuento);
+                fr.setPuedeReembolsarse(puedeReembolsarse);
+
+                // Se resetean promocionales a 0 temporalmente para evitar falsos choques al cambiar ambos numeros a la vez
+                fr.setEntradasPromocionales(0);
+                fr.setNumeroEntradasVendidas(vendidas);
+                fr.setEntradasPromocionales(promocionales);
+            } catch (IllegalArgumentException e) {
+                fr.setTituloPelicula(tituloAnt);
+                fr.setDuracion(duracionAnt);
+                fr.setIdioma(idiomaAnt);
+                fr.setAplicaDescuento(descuentoAnt);
+                fr.setPuedeReembolsarse(reembolsoAnt);
+                fr.setEntradasPromocionales(0);
+                fr.setNumeroEntradasVendidas(vendidasAnt);
+                fr.setEntradasPromocionales(promoAnt);
+                throw e;
+            }
+        }
     }
 
     @FXML
     private void onLimpiarFuncion() {
+        limpiarFormularioSinBorrarAlerta();
+        limpiarAlerta();
+    }
+
+    private void limpiarFormularioSinBorrarAlerta() {
+        this.funcionEditando = null;
+        this.nombrePeliculaText.clear();
+        this.funcionChoice.setValue(null);
+        this.salaCombo.setValue(null);
+        this.idiomaChoice.setValue(null);
+        this.duracionText.clear();
+        this.entradasVendidasText.clear();
+
+        this.proyeccionChoice.setValue(null);
+        this.pantallaChoice.setValue(null);
+        this.diasCarteleraText.clear();
+
+        this.descuentoCheck.setSelected(false);
+        this.reembolsableCheck.setSelected(false);
+        this.entradasPromocionalesText.clear();
+
+        this.funcionTable.getSelectionModel().clearSelection();
+        this.seleccionarTipo(null);
+        actualizarModoFormulario();
+        actualizarPanelEstado(null);
     }
 
     @FXML
     private void onEditarFuncion() {
+        Funcion seleccionada = this.funcionTable.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            setAlerta("Seleccione una funcion de la tabla para editar.", true);
+            return;
+        }
+
+        this.funcionEditando = seleccionada;
+        this.nombrePeliculaText.setText(seleccionada.getTituloPelicula());
+        this.salaCombo.setValue(seleccionada.getSala());
+        this.idiomaChoice.setValue(resolverEnum(seleccionada.getIdioma(), Idioma.class, "Idioma"));
+        this.duracionText.setText(String.valueOf(seleccionada.getDuracion()));
+        this.entradasVendidasText.setText(String.valueOf(seleccionada.getNumeroEntradasVendidas()));
+
+        if (seleccionada instanceof FuncionPopular fp) {
+            this.funcionChoice.setValue(FUNCION_POPULAR);
+            this.seleccionarTipo(FUNCION_POPULAR);
+            this.proyeccionChoice.setValue(resolverEnum(fp.getFormato(), FormatoProyeccion.class, "Formato Proyeccion"));
+            this.pantallaChoice.setValue(resolverEnum(fp.getTipoPantalla(), TipoPantalla.class, "Tipo de Pantalla"));
+            this.diasCarteleraText.setText(String.valueOf(fp.getDiasEnCartelera()));
+
+            this.descuentoCheck.setSelected(false);
+            this.reembolsableCheck.setSelected(false);
+            this.entradasPromocionalesText.clear();
+        } else if (seleccionada instanceof FuncionRegular fr) {
+            this.funcionChoice.setValue(FUNCION_REGULAR);
+            this.seleccionarTipo(FUNCION_REGULAR);
+            this.descuentoCheck.setSelected(fr.isAplicaDescuento());
+            this.reembolsableCheck.setSelected(fr.isPuedeReembolsarse());
+            this.entradasPromocionalesText.setText(String.valueOf(fr.getEntradasPromocionales()));
+
+            this.proyeccionChoice.setValue(null);
+            this.pantallaChoice.setValue(null);
+            this.diasCarteleraText.clear();
+        }
+
+        actualizarModoFormulario();
+        actualizarPanelEstado(seleccionada);
+        setAlerta("Editando funcion: " + seleccionada.getTituloPelicula(), false);
     }
 
     @FXML
     private void onEliminarFuncion() {
+        Funcion seleccionada = this.funcionTable.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            setAlerta("Seleccione una funcion de la tabla para eliminar.", true);
+            return;
+        }
+
+        seleccionada.getSala().quitarFuncion(seleccionada);
+        FUNCIONES.remove(seleccionada);
+        COTIZACION.remove(seleccionada);
+
+        if (this.funcionEditando == seleccionada) {
+            limpiarFormularioSinBorrarAlerta();
+        } else {
+            actualizarPanelEstado(this.funcionTable.getSelectionModel().getSelectedItem());
+        }
+
+        actualizarCotizacion();
+        setAlerta("Funcion eliminada correctamente.", false);
     }
 
     @FXML
     private void onCotizar() {
+        Funcion seleccionada = this.funcionTable.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            setAlerta("Seleccione una funcion de la tabla para agregar a la cotizacion.", true);
+            return;
+        }
+        if (COTIZACION.contains(seleccionada)) {
+            setAlerta("La funcion seleccionada ya esta en la cotizacion.", true);
+            return;
+        }
+
+        COTIZACION.add(seleccionada);
+        actualizarCotizacion();
+        setAlerta("Funcion agregada a la cotizacion.", false);
     }
 
     @FXML
     private void onBorrarCotizacion() {
+        if (COTIZACION.isEmpty()) {
+            setAlerta("No hay funciones en la cotizacion para borrar.", true);
+            return;
+        }
+        COTIZACION.clear();
+        actualizarCotizacion();
+        setAlerta("Cotizacion limpiada.", false);
     }
 }
