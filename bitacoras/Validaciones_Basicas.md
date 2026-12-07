@@ -1,14 +1,24 @@
 
 
--- Funcion 
-(OK) La duración debe estar entre 60 y 240 minutos;
-(OK) el número de entradas vendidas no puede ser mayor a la capacidad de la sala. (validacion formato basico)
 
-situacion: revisado en general. dudas en el metodo auxiliar y en las validaciones de sala idioma y estado funcion. 
 
 --Sala
 (X) La capacidad de una sala debe estar entre 20 y 250.
 
+
+
+
+
+
+
+
+
+
+-- Funcion
+(OK) La duración debe estar entre 60 y 240 minutos;
+(OK) el número de entradas vendidas no puede ser mayor a la capacidad de la sala. (validacion formato basico)
+
+situacion: revisado en general. dudas en el metodo auxiliar y en las validaciones de sala idioma y estado funcion.
 
 
 --Funcion Popular
