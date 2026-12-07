@@ -128,9 +128,9 @@ public class Controller2 {
             return;
         }
         if (sala == null) {
-            this.funcionLabel.setText("Total funciones registradas: " + Controller.FUNCIONES.size());
+            this.funcionLabel.setText("");
         } else {
-            this.funcionLabel.setText("Funciones en " + sala.getNombre() + ": " + sala.getFunciones().size() + " / 8");
+            this.funcionLabel.setText("Funciones en " + sala.getNombre() + ": " + sala.resumenFunciones());
         }
         this.funcionLabel.setVisible(true);
     }

@@ -181,6 +181,8 @@ public abstract class Funcion {
                 + "Entradas restantes: " + entradasRestantes();
     }
 
+    public abstract String resumen();
+
 
 
 }

@@ -124,7 +124,10 @@ public class FuncionRegular extends Funcion implements Proyectable{
                 + "Entradas promocionales: " + getEntradasPromocionales();
     }
 
-
+    @Override
+    public String resumen() {
+        return "(regular) " + getTituloPelicula() + " (" + getIdioma() + ")";
+    }
 
 
 }

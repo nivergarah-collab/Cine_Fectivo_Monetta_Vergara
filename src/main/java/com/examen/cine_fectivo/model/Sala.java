@@ -100,6 +100,17 @@ public class Sala {
         return List.copyOf(funciones);
     }
 
+    public String resumenFunciones() {
+        if (funciones.isEmpty()) {
+            return "Sin funciones";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Funcion f : funciones) {
+            sb.append(f.resumen()).append(" | \n");
+        }
+        return sb.toString().trim();
+    }
+
     void registrar(Funcion funcion) {
         if (funciones.contains(funcion)) {
             throw new IllegalArgumentException("La funcion ya esta registrada en esta sala.");
