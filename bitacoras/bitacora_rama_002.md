@@ -1,13 +1,17 @@
 
 
 
-002B_006: 
+002B_006:
 NICOLAS
 a) Se agrego el al label funciones del controller 2 una lista de las funciones de la sala seleccionada. 
 Para ello se creo el metodo abstracto resumen() en las funciones, y el metodo resumunFunciones() en sala
+extra) bc73f89 002b_006_Extra: correcion minima cantidad necesaria para descuento en cotizaciones
+
+
+
+
 
 002B_005: implementacion Controller2
-
 5) Finalmente, onEditarSala() carga los datos de la fila seleccionada
    en el formulario y activa salaEditando, onEliminarSala() impide borrar salas que aún
    tengan funciones asociadas y quita de Controller.SALAS las que estén libres, y
