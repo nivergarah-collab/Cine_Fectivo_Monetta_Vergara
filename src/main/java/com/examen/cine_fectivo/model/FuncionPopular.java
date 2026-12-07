@@ -125,6 +125,14 @@ public class FuncionPopular extends Funcion implements Proyectable {
                 + "Dias en cartelera: " + getDiasEnCartelera();
     }
 
+    @Override
+    public String resumen() {
+        StringBuilder sb = new StringBuilder("(popular) ");
+        sb.append(getTituloPelicula()).append(" ");
+        sb.append(formato == FormatoProyeccion.FORMATO_3D ? "3D" : "2D");
+        sb.append(" (").append(getIdioma()).append(")");
+        return sb.toString();
+    }
 
 
 

@@ -1,6 +1,11 @@
 
 
 
+002B_006: 
+NICOLAS
+a) Se agrego el al label funciones del controller 2 una lista de las funciones de la sala seleccionada. 
+Para ello se creo el metodo abstracto resumen() en las funciones, y el metodo resumunFunciones() en sala
+
 002B_005: implementacion Controller2
 
 5) Finalmente, onEditarSala() carga los datos de la fila seleccionada
@@ -89,6 +94,7 @@
 
 
 002b_002:
+( 554633d 002b_002_Controller_N_Normalizacion id, remplazo choice estado, re escritura controller con metodos vacios ) 
  Revision de Nicolas
 a) view y view2: ids normalizados (nombre + tipo, con la entidad cuando se repite: guardarFuncionButton / guardarSalaButton), todos los botones con id y onAction, y campos nuevos para poder crear una funcion.
 b) Estado: el estadoChoice se reemplazo por estadoLabel + avanzarEstadoButton (se habilita con paraProyectar() / paraFinalizar()). Solo avanzarEstado() cambia el estado.
