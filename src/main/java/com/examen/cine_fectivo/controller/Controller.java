@@ -354,7 +354,7 @@ public class Controller {
         for (Funcion f : COTIZACION) {
             bruto += f.calcularValor();
         }
-        int descuento = (COTIZACION.size() > 3) ? (int) Math.round(bruto * 0.10) : 0;
+        int descuento = (COTIZACION.size() >= 3) ? (int) Math.round(bruto * 0.10) : 0;
         int total = bruto - descuento;
 
         this.brutoLabel.setText("$" + bruto);
