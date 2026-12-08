@@ -7,6 +7,17 @@ Bitacora Nicolas 041222026
 
 Pendiente para el siguiente commit: Regla de funcion FINALIZADA.
 
+
+
+
+002B_006:
+NICOLAS
+a) Se agrego el al label funciones del controller 2 una lista de las funciones de la sala seleccionada.
+Para ello se creo el metodo abstracto resumen() en las funciones, y el metodo resumunFunciones() en sala
+extra) bc73f89 002b_006_Extra: correcion minima cantidad necesaria para descuento en cotizaciones
+
+
+
 001_006:
 ( b94aa3a 001_006_Modelo_toStrin(),calcularPrecio(), interfaz() ) 
 a) toString() y detalle() completados 
