@@ -1,6 +1,34 @@
 
 
 
+
+
+002B_008:
+ALVARO
+
+2) se creo un nuevo boton y metodo para solo seleccionar un elemento de la tabla cotizacion y se elimine
+   1 por 1.
+   nuevo metodo creado (onBorrarElementoCotizacion())(esta al final del MainController)
+
+1) en el metodo editar se incorpora un nuevo if el cual implementa que si una funcion esta finalizada no debe editarse.
+   if (seleccionada.getEstado() == EstadoFuncion.FINALIZADA) {
+   setAlerta("No se puede editar una funcion que ya esta finalizada.", true);
+   return;
+
+
+002B_007:
+ALVARO
+
+2) se renombra la clase de Controller a MainController, de Controller2 a SalaController,
+   de view a  main-view y view2 a sala-view.
+
+1) se cambiaron colores de botones "GUARDAR" (de rojo paso a azul),"EDITAR" (de azul paso a gris),
+   "COTIZAR" (de rojo pasa a azul) para mantener un solo formato.
+
+
+
+----------------------------------------------------------------------------------------------------------
+
 002B_006:
 NICOLAS
 a) Se agrego el al label funciones del controller 2 una lista de las funciones de la sala seleccionada. 
