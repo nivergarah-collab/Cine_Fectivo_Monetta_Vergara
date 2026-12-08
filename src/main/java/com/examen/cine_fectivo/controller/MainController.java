@@ -1,5 +1,10 @@
 package com.examen.cine_fectivo.controller;
 
+import com.examen.cine_fectivo.dao.FuncionDAO; // nuevo
+import com.examen.cine_fectivo.dao.FuncionDAOMySQL; // nuevo
+import com.examen.cine_fectivo.dao.PersistenciaException; // nuevo
+import com.examen.cine_fectivo.dao.SalaDAO; // nuevo
+import com.examen.cine_fectivo.dao.SalaDAOMySQL; // nuevo
 import com.examen.cine_fectivo.model.Funcion;
 import com.examen.cine_fectivo.model.FuncionPopular;
 import com.examen.cine_fectivo.model.FuncionRegular;
@@ -33,6 +38,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.List; // nuevo
 
 public class MainController {
 
@@ -43,14 +49,14 @@ public class MainController {
     private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
     private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
 
-    // Datos que suplen el DAO (borrar o cambiar cuando se implemente)
+    private static final SalaDAO SALA_DAO = new SalaDAOMySQL(); // nuevo
+    private static final FuncionDAO FUNCION_DAO = new FuncionDAOMySQL(); // nuevo
+
     public static final ObservableList<Sala> SALAS = FXCollections.observableArrayList();
     public static final ObservableList<Funcion> FUNCIONES = FXCollections.observableArrayList();
     public static final ObservableList<Funcion> COTIZACION = FXCollections.observableArrayList();
 
-    private static int siguienteIdSala = 1;
-    private static int siguienteIdFuncion = 1;
-    private static boolean datosInicializados = false;
+    private static boolean datosCargados = false; // cambiado
 
     // --------------------------------------------------------------------------------------------------
 
@@ -155,66 +161,22 @@ public class MainController {
     @FXML
     public Button borrarCotizacionButton;
 
-    // Esto tambien se borra cuando el DAO quede implementado
-
-    public static int generarIdSala() {
-        return siguienteIdSala++;
-    }
-
-    public static int generarIdFuncion() {
-        return siguienteIdFuncion++;
-    }
-
-    public static void inicializarDatosEjemplo() {
-        if (datosInicializados) {
+    // ----------------------
+    public static void cargarDatos() throws PersistenciaException {
+        if (datosCargados) {
             return;
         }
-        datosInicializados = true;
-
-        Sala salaNormal = new Sala("Sala 1", 80, TipoPantalla.NORMAL, TipoSala.REGULAR);
-        salaNormal.setId(generarIdSala());
-
-        Sala salaVip = new Sala("Sala VIP Full", 50, TipoPantalla.FULL, TipoSala.VIP);
-        salaVip.setId(generarIdSala());
-
-        Sala salaGrande = new Sala("Sala 3", 120, TipoPantalla.FULL, TipoSala.REGULAR);
-        salaGrande.setId(generarIdSala());
-
-        SALAS.addAll(salaNormal, salaVip, salaGrande);
-
-        Funcion f1 = new FuncionPopular(
-                "Dune: Parte Dos", 166, 30, salaVip,
-                Idioma.SUBTITULADA, FormatoProyeccion.FORMATO_3D, TipoPantalla.FULL, 30
-        );
-        f1.setId(generarIdFuncion());
-
-        Funcion f2 = new FuncionPopular(
-                "Intensamente 2", 96, 45, salaNormal,
-                Idioma.ESPANOL, FormatoProyeccion.FORMATO_2D, TipoPantalla.NORMAL, 21
-        );
-        f2.setId(generarIdFuncion());
-
-        Funcion f3 = new FuncionRegular(
-                "El Padrino", 175, 20, salaNormal,
-                Idioma.SUBTITULADA, true, true, 3
-        );
-        f3.setId(generarIdFuncion());
-
-        Funcion f4 = new FuncionRegular(
-                "Interestelar", 169, 15, salaVip,
-                Idioma.INGLES, true, false, 2
-        );
-        f4.setId(generarIdFuncion());
-
-        FUNCIONES.addAll(f1, f2, f3, f4);
+        List<Sala> salas = SALA_DAO.obtenerTodos();
+        SALAS.setAll(salas);
+        FUNCIONES.setAll(FUNCION_DAO.obtenerTodos(salas));
+        datosCargados = true;
     }
+// ----------------------
 
     // ---------------------------------------------------------------------------------------------------
 
     @FXML
     void initialize() {
-        inicializarDatosEjemplo();
-
         // Llenar controles con opciones y enums (usan toString())
         this.funcionChoice.getItems().setAll(FUNCION_POPULAR, FUNCION_REGULAR);
         this.idiomaChoice.getItems().setAll(Idioma.values());
@@ -225,6 +187,14 @@ public class MainController {
         // Configurar alerta inicial oculta
         this.alertaFuncionLabel.setWrapText(true);
         limpiarAlerta();
+
+// ----------------------
+        try {
+            cargarDatos();
+        } catch (PersistenciaException e) {
+            setAlerta(e.getMessage(), true);
+        }
+// ----------------------
 
         // Configurar tablas en memoria
         configurarTablas();
@@ -424,14 +394,23 @@ public class MainController {
 
         try {
             if (objetivo instanceof Proyectable p && (p.paraProyectar() || p.paraFinalizar())) {
+// ----------------------
+                EstadoFuncion estadoAnterior = objetivo.getEstado();
                 objetivo.avanzarEstado();
+                try {
+                    FUNCION_DAO.actualizar(objetivo);
+                } catch (PersistenciaException e) {
+                    objetivo.setEstado(estadoAnterior);
+                    throw e;
+                }
+// ----------------------
                 this.funcionTable.refresh();
                 actualizarPanelEstado(objetivo);
                 setAlerta("Estado actualizado a: " + objetivo.getEstado(), false);
             } else {
                 setAlerta("La funcion ya finalizo; no puede avanzar de estado.", true);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
             setAlerta(e.getMessage(), true);
         }
     }
@@ -447,9 +426,16 @@ public class MainController {
             int vendidas = leerEntero(this.entradasVendidasText, "Entradas vendidas");
 
             if (this.funcionEditando == null) {
+// ----------------------
                 Funcion nueva = crearFuncionDesdeFormulario(tipo, titulo, duracion, vendidas, sala, idioma);
-                nueva.setId(generarIdFuncion());
+                try {
+                    FUNCION_DAO.insertar(nueva);
+                } catch (PersistenciaException e) {
+                    sala.quitarFuncion(nueva);
+                    throw e;
+                }
                 FUNCIONES.add(nueva);
+// ----------------------
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Funcion guardada correctamente.", false);
             } else {
@@ -459,7 +445,7 @@ public class MainController {
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Funcion actualizada correctamente.", false);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
             setAlerta(e.getMessage(), true);
         }
     }
@@ -480,7 +466,7 @@ public class MainController {
         throw new IllegalArgumentException("Tipo de funcion no valido.");
     }
 
-    private void actualizarFuncionEditando(String titulo, int duracion, int vendidas, Sala salaNueva, Idioma idioma) {
+    private void actualizarFuncionEditando(String titulo, int duracion, int vendidas, Sala salaNueva, Idioma idioma) throws PersistenciaException { // cambiado
         Sala salaAnterior = this.funcionEditando.getSala();
 
         // Si cambia de sala, validamos creando una nueva instancia para evitar bloqueos cruzados de pantalla/capacidad
@@ -489,6 +475,15 @@ public class MainController {
             Funcion reemplazo = crearFuncionDesdeFormulario(tipo, titulo, duracion, vendidas, salaNueva, idioma);
             reemplazo.setId(this.funcionEditando.getId());
             reemplazo.setEstado(this.funcionEditando.getEstado());
+
+// ----------------------
+            try {
+                FUNCION_DAO.actualizar(reemplazo);
+            } catch (PersistenciaException e) {
+                salaNueva.quitarFuncion(reemplazo);
+                throw e;
+            }
+// ----------------------
 
             salaAnterior.quitarFuncion(this.funcionEditando);
 
@@ -524,7 +519,8 @@ public class MainController {
                 fp.setFormato(formato);
                 fp.setTipoPantalla(pantalla);
                 fp.setDiasEnCartelera(dias);
-            } catch (IllegalArgumentException e) {
+                FUNCION_DAO.actualizar(fp); // nuevo
+            } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
                 fp.setTituloPelicula(tituloAnt);
                 fp.setDuracion(duracionAnt);
                 fp.setNumeroEntradasVendidas(vendidasAnt);
@@ -558,7 +554,8 @@ public class MainController {
                 fr.setEntradasPromocionales(0);
                 fr.setNumeroEntradasVendidas(vendidas);
                 fr.setEntradasPromocionales(promocionales);
-            } catch (IllegalArgumentException e) {
+                FUNCION_DAO.actualizar(fr); // nuevo
+            } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
                 fr.setTituloPelicula(tituloAnt);
                 fr.setDuracion(duracionAnt);
                 fr.setIdioma(idiomaAnt);
@@ -654,6 +651,15 @@ public class MainController {
             setAlerta("Seleccione una funcion de la tabla para eliminar.", true);
             return;
         }
+
+// ----------------------
+        try {
+            FUNCION_DAO.eliminar(seleccionada.getId());
+        } catch (PersistenciaException e) {
+            setAlerta(e.getMessage(), true);
+            return;
+        }
+// ----------------------
 
         seleccionada.getSala().quitarFuncion(seleccionada);
         FUNCIONES.remove(seleccionada);

@@ -1,5 +1,8 @@
 package com.examen.cine_fectivo.controller;
 
+import com.examen.cine_fectivo.dao.PersistenciaException; // nuevo
+import com.examen.cine_fectivo.dao.SalaDAO; // nuevo
+import com.examen.cine_fectivo.dao.SalaDAOMySQL; // nuevo
 import com.examen.cine_fectivo.model.Sala;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
@@ -26,6 +29,8 @@ public class SalaController {
     private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
     private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
 
+    private static final SalaDAO SALA_DAO = new SalaDAOMySQL(); // nuevo
+
     private Sala salaEditando;
 
     @FXML public Button volverButton;
@@ -51,8 +56,6 @@ public class SalaController {
 
     @FXML
     void initialize() {
-        MainController.inicializarDatosEjemplo();
-
         // Llenar listas con los enums (usan toString())
         this.tipoPantallaChoice.getItems().setAll(TipoPantalla.values());
         this.tipoSalaChoice.getItems().setAll(TipoSala.values());
@@ -60,6 +63,14 @@ public class SalaController {
         // Configurar alerta inicial oculta
         this.alertaSalaLabel.setWrapText(true);
         limpiarAlerta();
+
+// ----------------------
+        try {
+            MainController.cargarDatos();
+        } catch (PersistenciaException e) {
+            setAlerta(e.getMessage(), true);
+        }
+// ----------------------
 
         // Configurar salaTable con la lista compartida en memoria
         this.nombreSalaColumn.setCellValueFactory(data ->
@@ -157,7 +168,7 @@ public class SalaController {
 
             if (this.salaEditando == null) {
                 Sala nueva = new Sala(nombre, capacidad, pantalla, tipoSala);
-                nueva.setId(MainController.generarIdSala());
+                SALA_DAO.insertar(nueva); // cambiado
                 MainController.SALAS.add(nueva);
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Sala creada correctamente.", false);
@@ -172,7 +183,8 @@ public class SalaController {
                     this.salaEditando.setCapacidad(capacidad);
                     this.salaEditando.setPantalla(pantalla);
                     this.salaEditando.setTipoSala(tipoSala);
-                } catch (IllegalArgumentException e) {
+                    SALA_DAO.actualizar(this.salaEditando); // nuevo
+                } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
                     this.salaEditando.setNombre(nombreAnt);
                     this.salaEditando.setCapacidad(capacidadAnt);
                     this.salaEditando.setPantalla(pantallaAnt);
@@ -184,7 +196,7 @@ public class SalaController {
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Sala actualizada correctamente.", false);
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
             setAlerta(e.getMessage(), true);
         }
     }
@@ -236,6 +248,15 @@ public class SalaController {
             setAlerta("No se puede eliminar la sala porque tiene " + seleccionada.getFunciones().size() + " funcion(es) asociada(s).", true);
             return;
         }
+
+// ----------------------
+        try {
+            SALA_DAO.eliminar(seleccionada.getId());
+        } catch (PersistenciaException e) {
+            setAlerta(e.getMessage(), true);
+            return;
+        }
+// ----------------------
 
         MainController.SALAS.remove(seleccionada);
         if (this.salaEditando == seleccionada) {
