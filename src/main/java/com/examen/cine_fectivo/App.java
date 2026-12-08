@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.net.URL;
 
 public class App extends Application {
-    private static final String VISTA = "view.fxml";
+    private static final String VISTA = "/com/examen/cine_fectivo/main-view.fxml";
     @Override
     public void start(Stage stage) throws IOException {
         URL vista =App.class.getResource(VISTA);

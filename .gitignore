@@ -41,3 +41,4 @@ build/
 
 #Archivos
 src/main/java/com/examen/cine_fectivo/conexion/Conexion.java
+.idea/data_source_mapping.xml
