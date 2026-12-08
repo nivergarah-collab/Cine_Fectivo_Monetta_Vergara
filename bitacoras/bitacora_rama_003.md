@@ -64,7 +64,7 @@ PROBLEMA:
 
 
 003_002_N:
-
+( 003_002_DAO_N_Revision de comportamiento interactivo ) 
 a) Se elimina el bloque de conexion de prueba en controller(s)
 b) Se prueba la interfaz y se dejan anotaciones de su comportamiento
 
