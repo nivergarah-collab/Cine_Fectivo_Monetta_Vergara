@@ -8,9 +8,6 @@ Para ello se creo el metodo abstracto resumen() en las funciones, y el metodo re
 extra) bc73f89 002b_006_Extra: correcion minima cantidad necesaria para descuento en cotizaciones
 
 
-
-
-
 002B_005: implementacion Controller2
 5) Finalmente, onEditarSala() carga los datos de la fila seleccionada
    en el formulario y activa salaEditando, onEliminarSala() impide borrar salas que aún

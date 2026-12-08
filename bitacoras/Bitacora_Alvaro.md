@@ -12,6 +12,15 @@ pendiente:
 3) en el label sala dejar de mostrar cantidad de funciones, debe mostrar la lista de funciones.
 
 
+
+
+
+
+
+
+
+
+
 002B_4: implementacion Controller2
 
 5) Finalmente, onEditarSala() carga los datos de la fila seleccionada
