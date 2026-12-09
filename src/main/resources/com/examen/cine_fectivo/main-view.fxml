@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1063.0" style="-fx-background-color: #121218; -fx-base: #232330; -fx-background: #121218; -fx-control-inner-background: #1A1A24;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1063.0" style="-fx-background-color: #121218; -fx-base: #232330; -fx-background: #121218; -fx-control-inner-background: #1A1A24;" stylesheets="@../../../style-view.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.MainController">
    <children>
       <HBox fx:id="inicialBox" prefHeight="100.0" prefWidth="947.0" style="-fx-background-color: #1B1B26; -fx-border-color: #E50914; -fx-border-width: 0 0 2 0;">
          <children>
@@ -14,7 +14,7 @@
                   <Font name="System Bold Italic" size="20.0" />
                </font>
             </Label>
-            <Button fx:id="siguienteButton" mnemonicParsing="false" onAction="#irAVista2" prefHeight="47.0" prefWidth="145.0" style="-fx-background-color: #F5C518; -fx-text-fill: #121218;" text="Siguiente">
+            <Button fx:id="siguienteButton" mnemonicParsing="false" onAction="#irAVista2" prefHeight="47.0" prefWidth="145.0" styleClass="quaternaryActionButton" text="Siguiente">
                <HBox.margin>
                   <Insets left="250.0" top="25.0" />
                </HBox.margin>
@@ -95,7 +95,7 @@
                                     <Font name="System Bold" size="14.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="avanzarEstadoButton" mnemonicParsing="false" onAction="#onAvanzarEstado" prefHeight="28.0" prefWidth="150.0" style="-fx-background-color: #1E88E5; -fx-text-fill: #FFFFFF;" text="Iniciar funcion" />
+                              <Button fx:id="avanzarEstadoButton" mnemonicParsing="false" onAction="#onAvanzarEstado" prefHeight="28.0" prefWidth="150.0" styleClass="mainActionButton" text="Iniciar funcion" />
                            </children>
                         </HBox>
                      </children>
@@ -173,10 +173,10 @@
                   <!-- Botones del formulario (reutilizables: su texto cambia por codigo, ej. Guardar -> Guardar cambios) -->
                   <HBox fx:id="botonesFuncionBox" spacing="5.0">
                      <children>
-                        <Button fx:id="guardarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarFuncion" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #1E88E5; -fx-text-fill: #FFFFFF;" text="Guardar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="limpiarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarFuncion" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #2E2E3E; -fx-text-fill: #E0E0E0; -fx-border-color: #4A4A5E;" text="Limpiar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="editarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarFuncion" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #2E2E3E; -fx-text-fill: #E0E0E0; -fx-border-color: #4A4A5E;" text="Editar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="eliminarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarFuncion" prefHeight="33.0" prefWidth="80.0" style="-fx-background-color: #B71C1C; -fx-text-fill: #FFFFFF;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="guardarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarFuncion" prefHeight="33.0" prefWidth="80.0" styleClass="mainActionButton" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="limpiarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarFuncion" prefHeight="33.0" prefWidth="80.0" styleClass="secondaryActionButton" text="Limpiar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="editarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarFuncion" prefHeight="33.0" prefWidth="80.0" styleClass="secondaryActionButton" text="Editar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="eliminarFuncionButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarFuncion" prefHeight="33.0" prefWidth="80.0" styleClass="tertiaryActionButton" text="Eliminar" HBox.hgrow="ALWAYS" />
                      </children>
                      <VBox.margin>
                         <Insets top="12.0" />
@@ -211,7 +211,7 @@
                               <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <TableView fx:id="cotizarTable" prefHeight="150.0" prefWidth="465.0" style="-fx-background-color: #1A1A24; -fx-border-color: #2E2E3E; -fx-table-cell-border-color: #2A2A38;">
+                        <TableView fx:id="cotizarTable" prefHeight="150.0" prefWidth="465.0" styleClass="rojoActionButton">
                            <columns>
                               <TableColumn fx:id="idColumn" prefWidth="140.0" text="ID Funcion" />
                               <TableColumn fx:id="cotizarNombreColumn" prefWidth="143.0" text="Nombre Pelicula" />
@@ -256,17 +256,17 @@
                   <!-- Botones de cotizacion (quedan fuera de cotizarBox para seguir visibles) -->
                   <HBox prefHeight="69.0" prefWidth="665.0">
                      <children>
-                        <Button fx:id="cotizarButton" mnemonicParsing="false" onAction="#onCotizar" prefHeight="62.0" prefWidth="183.0" style="-fx-background-color: #1E88E5; -fx-text-fill: #FFFFFF;" text="Cotizar">
+                        <Button fx:id="cotizarButton" mnemonicParsing="false" onAction="#onCotizar" prefHeight="62.0" prefWidth="183.0" styleClass="mainActionButton" text="Cotizar">
                            <HBox.margin>
                               <Insets left="30.0" right="10.0" />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="borrarElementoButton" mnemonicParsing="false" onAction="#onBorrarElementoCotizacion" prefHeight="62.0" prefWidth="176.0" style="-fx-background-color: #B71C1C; -fx-text-fill: #FFFFFF;" text="Borrar Elemento">
+                        <Button fx:id="borrarElementoButton" mnemonicParsing="false" onAction="#onBorrarElementoCotizacion" prefHeight="62.0" prefWidth="176.0" styleClass="tertiaryActionButton" text="Borrar Elemento">
                            <HBox.margin>
                               <Insets left="10.0" right="30.0" />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="borrarCotizacionButton" layoutX="471.0" layoutY="10.0" mnemonicParsing="false" onAction="#onBorrarCotizacion" prefHeight="62.0" prefWidth="176.0" style="-fx-background-color: #B71C1C; -fx-text-fill: #FFFFFF;" text="Limpiar Cotizacion" />
+                        <Button fx:id="borrarCotizacionButton" layoutX="471.0" layoutY="10.0" mnemonicParsing="false" onAction="#onBorrarCotizacion" prefHeight="62.0" prefWidth="176.0" styleClass="tertiaryActionButton" text="Limpiar Cotizacion" />
                      </children>
                   </HBox>
                </children>
