@@ -1,0 +1,17 @@
+.mainActionButton {
+    -fx-background-color: #1E88E5;
+    -fx-text-fill: #FFFFFF;
+}
+.secondaryActionButton {
+    -fx-background-color: #2E2E3E;
+    -fx-text-fill: #E0E0E0;
+    -fx-border-color: #4A4A5E;
+}
+.tertiaryActionButton{
+    -fx-background-color: #B71C1C;
+    -fx-text-fill: #FFFFFF
+}
+.quaternaryActionButton {
+    -fx-background-color: #F5C518;
+    -fx-text-fill: #121218;
+}

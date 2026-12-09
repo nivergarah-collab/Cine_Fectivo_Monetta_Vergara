@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="451.0" prefWidth="786.0" style="-fx-background-color: #121218; -fx-base: #232330; -fx-background: #121218; -fx-control-inner-background: #1A1A24;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.SalaController">
+<AnchorPane prefHeight="451.0" prefWidth="786.0" style="-fx-background-color: #121218; -fx-base: #232330; -fx-background: #121218; -fx-control-inner-background: #1A1A24;" stylesheets="@../../../style-view.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.examen.cine_fectivo.controller.SalaController">
    <children>
       <HBox prefHeight="73.0" prefWidth="733.0" style="-fx-background-color: #1B1B26; -fx-border-color: #E50914; -fx-border-width: 0 0 2 0;">
          <children>
@@ -14,7 +14,7 @@
                   <Font name="System Bold Italic" size="17.0" />
                </font>
             </Label>
-            <Button fx:id="volverButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#volverAVista1" prefHeight="43.0" prefWidth="163.0" style="-fx-background-color: #F5C518; -fx-text-fill: #121218;" text="Regresar">
+            <Button fx:id="volverButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#volverAVista1" prefHeight="43.0" prefWidth="163.0" styleClass="quaternaryActionButton" text="Regresar">
                <HBox.margin>
                   <Insets bottom="10.0" left="150.0" top="25.0" />
                </HBox.margin>
@@ -55,10 +55,10 @@
                   <!-- Botones reutilizables: su texto cambia por codigo (ej. Guardar -> Guardar cambios) -->
                   <HBox spacing="5.0">
                      <children>
-                        <Button fx:id="guardarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarSala" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: #1E88E5; -fx-text-fill: #FFFFFF;" text="Guardar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="limpiarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarSala" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: #2E2E3E; -fx-text-fill: #E0E0E0; -fx-border-color: #4A4A5E;" text="Limpiar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="editarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarSala" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: #2E2E3E; -fx-text-fill: #E0E0E0; -fx-border-color: #4A4A5E;" text="Editar" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="eliminarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarSala" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: #B71C1C; -fx-text-fill: #FFFFFF;" text="Eliminar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="guardarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarSala" prefHeight="26.0" prefWidth="70.0" styleClass="mainActionButton" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="limpiarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onLimpiarSala" prefHeight="26.0" prefWidth="70.0" styleClass="secondaryActionButton" text="Limpiar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="editarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEditarSala" prefHeight="26.0" prefWidth="70.0" styleClass="secondaryActionButton" text="Editar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="eliminarSalaButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onEliminarSala" prefHeight="26.0" prefWidth="70.0" styleClass="tertiaryActionButton" text="Eliminar" HBox.hgrow="ALWAYS" />
                      </children>
                      <VBox.margin>
                         <Insets top="12.0" />
