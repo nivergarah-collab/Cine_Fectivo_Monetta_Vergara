@@ -714,4 +714,23 @@ public class MainController {
         actualizarCotizacion();
         setAlerta("Funcion quitada de la cotizacion.", false);
     }
+
+
+
+    private void agruparNombreErrores(){
+
+
+
+
+
+
+        
+    };
+
+
+
+
+
+
+
 }

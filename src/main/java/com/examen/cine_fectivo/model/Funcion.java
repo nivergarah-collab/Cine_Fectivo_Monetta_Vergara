@@ -34,33 +34,17 @@ public abstract class Funcion {
     }
 
     public void setTituloPelicula(String tituloPelicula) {
-        if (tituloPelicula == null || tituloPelicula.isBlank()) {
-            throw new IllegalArgumentException("El titulo de la pelicula no puede estar vacío.");
-        }
-        if (tituloPelicula.trim().length() > 150) {
-            throw new IllegalArgumentException("El titulo de la pelicula no puede superar los 150 caracteres.");
-        }
-
+        Validaciones.lanzar(Validaciones.errorTitulo(tituloPelicula));
         this.tituloPelicula = tituloPelicula.trim();
     }
 
     public void setDuracion(int duracion) {
-        if (duracion < 60 || duracion > 240) {
-            throw new IllegalArgumentException("La duracion debe estar entre 60 y 240 minutos.");
-        }
+        Validaciones.lanzar(Validaciones.errorDuracion(duracion));
         this.duracion = duracion;
     }
 
     public void setNumeroEntradasVendidas(int numeroEntradasVendidas) {
-        if (numeroEntradasVendidas < 0) {
-            throw new IllegalArgumentException("El numero de entradas vendidas no puede ser negativo.");
-        }
-        if (sala == null) {
-            throw new IllegalArgumentException("Debe asignarse una sala antes de registrar entradas vendidas.");
-        }
-        if (numeroEntradasVendidas > sala.getCapacidad()) {
-            throw new IllegalArgumentException("El numero de entradas vendidas no puede ser mayor a la capacidad de la sala.");
-        }
+        Validaciones.lanzar(Validaciones.errorEntradasVendidas(numeroEntradasVendidas, 0, sala));
         this.numeroEntradasVendidas = numeroEntradasVendidas;
     }
 
@@ -77,12 +61,8 @@ public abstract class Funcion {
     }
 
     private void validarSala(Sala sala) {
-        if (sala == null) {
-            throw new IllegalArgumentException("Debe seleccionar una sala.");
-        }
-        if (numeroEntradasVendidas > sala.getCapacidad()) {
-            throw new IllegalArgumentException("No puede elegirse una sala con menor capacidad que el numero de entradas vendidas.");
-        }
+        Validaciones.lanzar(Validaciones.errorSala(sala));
+        Validaciones.lanzar(Validaciones.errorSalaConEntradas(sala, numeroEntradasVendidas));
     }
 
     protected final void registrarEnSala() {
@@ -93,9 +73,7 @@ public abstract class Funcion {
 
 
     public void setIdioma(Idioma idioma) {
-        if (idioma == null) {
-            throw new IllegalArgumentException("Debe seleccionar un idioma.");
-        }
+        Validaciones.lanzar(Validaciones.errorIdioma(idioma));
         this.idioma = idioma;
     }
 
