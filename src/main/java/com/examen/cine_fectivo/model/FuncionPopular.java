@@ -60,31 +60,18 @@ public class FuncionPopular extends Funcion implements Proyectable {
 
     //Setters
     public void setFormato(FormatoProyeccion formato) {
-        if (formato == null) {
-            throw new IllegalArgumentException("Debe seleccionar un formato 2D o 3D.");
-        }
+        Validaciones.lanzar(Validaciones.errorFormato(formato));
         this.formato = formato;
     }
 
     public void setTipoPantalla(TipoPantalla tipoPantalla) {
-
-        if (tipoPantalla == null) {
-            throw new IllegalArgumentException("Debe seleccionar un tipo de pantalla.");
-        }
-
-        if (this.getSala() == null) {
-            throw new IllegalArgumentException("Debe asignarse una sala antes de definir el tipo de pantalla");
-        }
-        if (tipoPantalla != this.getSala().getPantalla()) {
-            throw new IllegalArgumentException("El tipo de pantalla requerido por la funcion no es compatible con la sala");
-        }
+        Validaciones.lanzar(Validaciones.errorTipoPantalla(tipoPantalla));
+        Validaciones.lanzar(Validaciones.errorPantallaCompatible(tipoPantalla, this.getSala()));
         this.tipoPantalla = tipoPantalla;
     }
 
     public void setDiasEnCartelera(int diasEnCartelera) {
-        if (diasEnCartelera < 14 || diasEnCartelera > 60) {
-            throw new IllegalArgumentException("Los dias en cartelera deben estar entre 14 y 60 dias");
-        }
+        Validaciones.lanzar(Validaciones.errorDiasCartelera(diasEnCartelera));
         this.diasEnCartelera = diasEnCartelera;
     }
 
@@ -138,6 +125,8 @@ public class FuncionPopular extends Funcion implements Proyectable {
 
 
 }
+
+
 
 
 

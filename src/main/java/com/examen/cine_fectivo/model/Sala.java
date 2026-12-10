@@ -32,60 +32,23 @@ public class Sala {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre de la sala no puede estar vacio");
-        }
-        if (nombre.trim().length() > 100) {
-            throw new IllegalArgumentException("El nombre de la sala no puede superar los 100 caracteres.");
-        }
+        Validaciones.lanzar(Validaciones.errorNombreSala(nombre));
         this.nombre = nombre.trim();
     }
 
     public void setCapacidad(int capacidad) {
-        if (capacidad < 20 || capacidad > 250) {
-            throw new IllegalArgumentException("La capacidad de la sala debe estar entre 20 a 250 asientos.");
-        }
-        int afectadas = 0;
-        for (Funcion f: funciones){
-            int ocupadas = this.capacidad - f.entradasRestantes();
-            if (capacidad < ocupadas){
-                afectadas ++;
-            }
-        }
-        if(afectadas > 0){
-            throw new IllegalArgumentException("No se pudo cambiar la capacidad: "+afectadas+" funcion(es) tienen mas entradas ocupadas que la nueva capacidad." );
-        }
-
+        Validaciones.lanzar(Validaciones.errorCapacidad(capacidad, this));
         this.capacidad = capacidad;
     }
 
     public void setPantalla(TipoPantalla pantalla) {
-        if (pantalla == null) {
-            throw new IllegalArgumentException("Debe seleccionar un tipo de pantalla.");
-        }
-        int afectadas = 0;
-        for (Funcion f: funciones){
-            if (f instanceof FuncionPopular popular){
-                if (popular.getTipoPantalla() != pantalla){
-                    afectadas ++;
-                }
-            }
-        }
-        if(afectadas > 0){
-            throw new IllegalArgumentException("No se pudo cambiar la pantalla: " + afectadas
-                    + " funcion(es) populares usan otro tipo de pantalla." );
-        }
-
-
-
-
+        Validaciones.lanzar(Validaciones.errorTipoPantalla(pantalla));
+        Validaciones.lanzar(Validaciones.errorPantallaConFunciones(pantalla, this));
         this.pantalla = pantalla;
     }
 
     public void setTipoSala(TipoSala tipoSala) {
-        if (tipoSala == null) {
-            throw new IllegalArgumentException("Debe seleccionar un tipo de sala.");
-        }
+        Validaciones.lanzar(Validaciones.errorTipoSala(tipoSala));
         this.tipoSala = tipoSala;
     }
 
@@ -115,9 +78,7 @@ public class Sala {
         if (funciones.contains(funcion)) {
             throw new IllegalArgumentException("La funcion ya esta registrada en esta sala.");
         }
-        if (funciones.size() >= 8) {
-            throw new IllegalArgumentException("La sala ya tiene el maximo de 8 funciones.");
-        }
+        Validaciones.lanzar(Validaciones.errorCupoSala(this));
         funciones.add(funcion);
     }
 
@@ -165,7 +126,7 @@ public class Sala {
                 + "Capacidad: " + capacidad + " asientos\n"
                 + "Pantalla: " + pantalla + "\n"
                 + "Tipo de sala: " + tipoSala + "\n"
-                + "Funciones: " + funciones.size() + " de 8";
+                + "Funciones: " + funciones.size() + " de " + Validaciones.MAX_FUNCIONES_POR_SALA;
     }
 
 

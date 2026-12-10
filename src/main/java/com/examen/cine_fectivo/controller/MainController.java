@@ -1,15 +1,17 @@
 package com.examen.cine_fectivo.controller;
 
-import com.examen.cine_fectivo.dao.FuncionDAO; // nuevo
-import com.examen.cine_fectivo.dao.FuncionDAOMySQL; // nuevo
-import com.examen.cine_fectivo.dao.PersistenciaException; // nuevo
-import com.examen.cine_fectivo.dao.SalaDAO; // nuevo
-import com.examen.cine_fectivo.dao.SalaDAOMySQL; // nuevo
+import com.examen.cine_fectivo.conexion.CampoError;
+import com.examen.cine_fectivo.dao.FuncionDAO;
+import com.examen.cine_fectivo.dao.FuncionDAOMySQL;
+import com.examen.cine_fectivo.dao.PersistenciaException;
+import com.examen.cine_fectivo.dao.SalaDAO;
+import com.examen.cine_fectivo.dao.SalaDAOMySQL;
 import com.examen.cine_fectivo.model.Funcion;
 import com.examen.cine_fectivo.model.FuncionPopular;
 import com.examen.cine_fectivo.model.FuncionRegular;
 import com.examen.cine_fectivo.model.Proyectable;
 import com.examen.cine_fectivo.model.Sala;
+import com.examen.cine_fectivo.model.Validaciones; // nuevo
 import com.examen.cine_fectivo.model.enums.EstadoFuncion;
 import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
 import com.examen.cine_fectivo.model.enums.Idioma;
@@ -38,7 +40,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.List; // nuevo
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
 public class MainController {
 
@@ -49,14 +53,14 @@ public class MainController {
     private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
     private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
 
-    private static final SalaDAO SALA_DAO = new SalaDAOMySQL(); // nuevo
-    private static final FuncionDAO FUNCION_DAO = new FuncionDAOMySQL(); // nuevo
+    private static final SalaDAO SALA_DAO = new SalaDAOMySQL();
+    private static final FuncionDAO FUNCION_DAO = new FuncionDAOMySQL();
 
     public static final ObservableList<Sala> SALAS = FXCollections.observableArrayList();
     public static final ObservableList<Funcion> FUNCIONES = FXCollections.observableArrayList();
     public static final ObservableList<Funcion> COTIZACION = FXCollections.observableArrayList();
 
-    private static boolean datosCargados = false; // cambiado
+    private static boolean datosCargados = false;
 
     // --------------------------------------------------------------------------------------------------
 
@@ -161,7 +165,6 @@ public class MainController {
     @FXML
     public Button borrarCotizacionButton;
 
-    // ----------------------
     public static void cargarDatos() throws PersistenciaException {
         if (datosCargados) {
             return;
@@ -171,7 +174,6 @@ public class MainController {
         FUNCIONES.setAll(FUNCION_DAO.obtenerTodos(salas));
         datosCargados = true;
     }
-// ----------------------
 
     // ---------------------------------------------------------------------------------------------------
 
@@ -188,13 +190,11 @@ public class MainController {
         this.alertaFuncionLabel.setWrapText(true);
         limpiarAlerta();
 
-// ----------------------
         try {
             cargarDatos();
         } catch (PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
-// ----------------------
 
         // Configurar tablas en memoria
         configurarTablas();
@@ -265,6 +265,28 @@ public class MainController {
             throw new IllegalArgumentException("El campo '" + nombreCampo + "' debe contener un numero entero valido.");
         }
     }
+
+
+    private Integer leerEntero(TextField campo, String nombreCampo, CampoError clave, Map<CampoError, String> errores) {
+        String texto = campo.getText() == null ? "" : campo.getText().trim();
+        if (texto.isEmpty()) {
+            errores.put(clave, "El campo '" + nombreCampo + "' es obligatorio y debe ser un numero entero.");
+            return null;
+        }
+        try {
+            return Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            errores.put(clave, "El campo '" + nombreCampo + "' debe contener un numero entero valido.");
+            return null;
+        }
+    }
+
+    private void agregar(Map<CampoError, String> errores, CampoError clave, String error) {
+        if (error != null) {
+            errores.putIfAbsent(clave, error);
+        }
+    }
+// ----------------------
 
     private <T> T requerirSeleccion(T valor, String nombreCampo) {
         if (valor == null) {
@@ -368,15 +390,18 @@ public class MainController {
         this.regularBox.setDisable(!FUNCION_REGULAR.equals(tipoFuncion));
     }
 
+    // por eliminar: vacio, quitar tambien su onAction del FXML
     @FXML
     private void onSeleccionarIdioma() {
         //candidato a elimirar
     }
 
+    // por eliminar: vacio, quitar tambien su onAction del FXML
     @FXML
     private void onSeleccionarProyeccion() {
     }
 
+    // por eliminar: vacio, quitar tambien su onAction del FXML
     @FXML
     private void onSeleccionarPantalla() {
     }
@@ -394,7 +419,6 @@ public class MainController {
 
         try {
             if (objetivo instanceof Proyectable p && (p.paraProyectar() || p.paraFinalizar())) {
-// ----------------------
                 EstadoFuncion estadoAnterior = objetivo.getEstado();
                 objetivo.avanzarEstado();
                 try {
@@ -403,14 +427,13 @@ public class MainController {
                     objetivo.setEstado(estadoAnterior);
                     throw e;
                 }
-// ----------------------
                 this.funcionTable.refresh();
                 actualizarPanelEstado(objetivo);
                 setAlerta("Estado actualizado a: " + objetivo.getEstado(), false);
             } else {
                 setAlerta("La funcion ya finalizo; no puede avanzar de estado.", true);
             }
-        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+        } catch (IllegalArgumentException | PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
     }
@@ -418,15 +441,63 @@ public class MainController {
     @FXML
     private void onGuardarFuncion() {
         try {
-            String tipo = requerirSeleccion(this.funcionChoice.getValue(), "Tipo de Funcion");
+            String tipo = this.funcionChoice.getValue();
             String titulo = this.nombrePeliculaText.getText();
-            Sala sala = requerirSeleccion(this.salaCombo.getValue(), "Sala");
-            Idioma idioma = requerirSeleccion(this.idiomaChoice.getValue(), "Idioma");
-            int duracion = leerEntero(this.duracionText, "Duracion");
-            int vendidas = leerEntero(this.entradasVendidasText, "Entradas vendidas");
+            Sala sala = this.salaCombo.getValue();
+            Idioma idioma = this.idiomaChoice.getValue();
+            boolean esPopular = FUNCION_POPULAR.equals(tipo);
+            boolean esRegular = FUNCION_REGULAR.equals(tipo);
+            boolean creando = this.funcionEditando == null;
+
+            Map<CampoError, String> errores = new EnumMap<>(CampoError.class);
+
+            if (!esPopular && !esRegular) {
+                errores.put(CampoError.TIPO_FUNCION, "Debe seleccionar un tipo de funcion.");
+            }
+            agregar(errores, CampoError.SALA, Validaciones.errorSala(sala));
+            agregar(errores, CampoError.IDIOMA, Validaciones.errorIdioma(idioma));
+            Integer duracion = leerEntero(this.duracionText, "Duracion", CampoError.DURACION, errores);
+            Integer vendidas = leerEntero(this.entradasVendidasText, "Entradas vendidas", CampoError.ENTRADAS_VENDIDAS, errores);
+
+            Integer promocionales = null;
+            TipoPantalla pantalla = null;
+            Integer dias = null;
+            if (esRegular) {
+                promocionales = leerEntero(this.entradasPromocionalesText, "Entradas promocionales", CampoError.PROMOCIONALES, errores);
+            }
+            if (esPopular) {
+                pantalla = this.pantallaChoice.getValue();
+                agregar(errores, CampoError.FORMATO, Validaciones.errorFormato(this.proyeccionChoice.getValue()));
+                agregar(errores, CampoError.TIPO_PANTALLA, Validaciones.errorTipoPantalla(pantalla));
+                dias = leerEntero(this.diasCarteleraText, "Dias en cartelera", CampoError.DIAS_CARTELERA, errores);
+            }
+
+            agregar(errores, CampoError.TITULO, Validaciones.errorTitulo(titulo));
+            if (duracion != null) {
+                agregar(errores, CampoError.DURACION, Validaciones.errorDuracion(duracion));
+            }
+            if (vendidas != null && sala != null) {
+                agregar(errores, CampoError.ENTRADAS_VENDIDAS, Validaciones.errorEntradasVendidas(vendidas, 0, sala));
+            }
+            if (esRegular && promocionales != null && vendidas != null && sala != null) {
+                agregar(errores, CampoError.PROMOCIONALES, Validaciones.errorEntradasPromocionales(promocionales, vendidas, sala));
+            }
+            if (esPopular && pantalla != null && sala != null) {
+                agregar(errores, CampoError.TIPO_PANTALLA, Validaciones.errorPantallaCompatible(pantalla, sala));
+            }
+            if (esPopular && dias != null) {
+                agregar(errores, CampoError.DIAS_CARTELERA, Validaciones.errorDiasCartelera(dias));
+            }
+            if (sala != null && (creando || sala != this.funcionEditando.getSala())) {
+                agregar(errores, CampoError.SALA, Validaciones.errorCupoSala(sala));
+            }
+
+            if (!errores.isEmpty()) {
+                setAlerta(errores.values().iterator().next(), true);
+                return;
+            }
 
             if (this.funcionEditando == null) {
-// ----------------------
                 Funcion nueva = crearFuncionDesdeFormulario(tipo, titulo, duracion, vendidas, sala, idioma);
                 try {
                     FUNCION_DAO.insertar(nueva);
@@ -435,7 +506,6 @@ public class MainController {
                     throw e;
                 }
                 FUNCIONES.add(nueva);
-// ----------------------
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Funcion guardada correctamente.", false);
             } else {
@@ -445,10 +515,11 @@ public class MainController {
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Funcion actualizada correctamente.", false);
             }
-        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+        } catch (IllegalArgumentException | PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
     }
+// ----------------------
 
     private Funcion crearFuncionDesdeFormulario(String tipo, String titulo, int duracion, int vendidas, Sala sala, Idioma idioma) {
         if (FUNCION_POPULAR.equals(tipo)) {
@@ -466,7 +537,7 @@ public class MainController {
         throw new IllegalArgumentException("Tipo de funcion no valido.");
     }
 
-    private void actualizarFuncionEditando(String titulo, int duracion, int vendidas, Sala salaNueva, Idioma idioma) throws PersistenciaException { // cambiado
+    private void actualizarFuncionEditando(String titulo, int duracion, int vendidas, Sala salaNueva, Idioma idioma) throws PersistenciaException {
         Sala salaAnterior = this.funcionEditando.getSala();
 
         // Si cambia de sala, validamos creando una nueva instancia para evitar bloqueos cruzados de pantalla/capacidad
@@ -476,14 +547,12 @@ public class MainController {
             reemplazo.setId(this.funcionEditando.getId());
             reemplazo.setEstado(this.funcionEditando.getEstado());
 
-// ----------------------
             try {
                 FUNCION_DAO.actualizar(reemplazo);
             } catch (PersistenciaException e) {
                 salaNueva.quitarFuncion(reemplazo);
                 throw e;
             }
-// ----------------------
 
             salaAnterior.quitarFuncion(this.funcionEditando);
 
@@ -519,8 +588,8 @@ public class MainController {
                 fp.setFormato(formato);
                 fp.setTipoPantalla(pantalla);
                 fp.setDiasEnCartelera(dias);
-                FUNCION_DAO.actualizar(fp); // nuevo
-            } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+                FUNCION_DAO.actualizar(fp);
+            } catch (IllegalArgumentException | PersistenciaException e) {
                 fp.setTituloPelicula(tituloAnt);
                 fp.setDuracion(duracionAnt);
                 fp.setNumeroEntradasVendidas(vendidasAnt);
@@ -554,8 +623,8 @@ public class MainController {
                 fr.setEntradasPromocionales(0);
                 fr.setNumeroEntradasVendidas(vendidas);
                 fr.setEntradasPromocionales(promocionales);
-                FUNCION_DAO.actualizar(fr); // nuevo
-            } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+                FUNCION_DAO.actualizar(fr);
+            } catch (IllegalArgumentException | PersistenciaException e) {
                 fr.setTituloPelicula(tituloAnt);
                 fr.setDuracion(duracionAnt);
                 fr.setIdioma(idiomaAnt);
@@ -652,14 +721,12 @@ public class MainController {
             return;
         }
 
-// ----------------------
         try {
             FUNCION_DAO.eliminar(seleccionada.getId());
         } catch (PersistenciaException e) {
             setAlerta(e.getMessage(), true);
             return;
         }
-// ----------------------
 
         seleccionada.getSala().quitarFuncion(seleccionada);
         FUNCIONES.remove(seleccionada);

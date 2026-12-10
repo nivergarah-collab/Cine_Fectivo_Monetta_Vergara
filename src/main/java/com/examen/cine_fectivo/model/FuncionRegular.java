@@ -20,7 +20,6 @@ public class FuncionRegular extends Funcion implements Proyectable{
         setEntradasPromocionales(entradasPromocionales);
         registrarEnSala();
     }
-
     //Override
     @Override
     public boolean paraProyectar() {
@@ -43,9 +42,7 @@ public class FuncionRegular extends Funcion implements Proyectable{
 
     @Override
     public void setNumeroEntradasVendidas(int numeroEntradasVendidas) {
-        if (getSala() != null && numeroEntradasVendidas + entradasPromocionales > getSala().getCapacidad()) {
-            throw new IllegalArgumentException("Las entradas vendidas mas las promocionales no pueden superar la capacidad de la sala.");
-        }
+        Validaciones.lanzar(Validaciones.errorEntradasVendidas(numeroEntradasVendidas, entradasPromocionales, getSala()));
         super.setNumeroEntradasVendidas(numeroEntradasVendidas);
     }
 
@@ -73,14 +70,7 @@ public class FuncionRegular extends Funcion implements Proyectable{
     }
 
     public void setEntradasPromocionales(int entradasPromocionales) {
-        if (entradasPromocionales < 0 || entradasPromocionales > 5) {
-            throw new IllegalArgumentException("Las entradas promocionales no pueden ser un numero negativo o mayor a 5.");
-        }
-        if (entradasPromocionales > super.entradasRestantes() ) {
-            throw new IllegalArgumentException("No hay suficientes entradas para realizar la promocion");
-        }
-
-
+        Validaciones.lanzar(Validaciones.errorEntradasPromocionales(entradasPromocionales, getNumeroEntradasVendidas(), getSala()));
         this.entradasPromocionales = entradasPromocionales;
     }
 
@@ -131,5 +121,4 @@ public class FuncionRegular extends Funcion implements Proyectable{
 
 
 }
-
 

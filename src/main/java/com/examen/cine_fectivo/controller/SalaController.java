@@ -1,9 +1,11 @@
 package com.examen.cine_fectivo.controller;
 
-import com.examen.cine_fectivo.dao.PersistenciaException; // nuevo
-import com.examen.cine_fectivo.dao.SalaDAO; // nuevo
-import com.examen.cine_fectivo.dao.SalaDAOMySQL; // nuevo
+import com.examen.cine_fectivo.conexion.CampoError;
+import com.examen.cine_fectivo.dao.PersistenciaException;
+import com.examen.cine_fectivo.dao.SalaDAO;
+import com.examen.cine_fectivo.dao.SalaDAOMySQL;
 import com.examen.cine_fectivo.model.Sala;
+import com.examen.cine_fectivo.model.Validaciones; // nuevo
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -23,13 +25,15 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class SalaController {
 
     private static final String ESTILO_ERROR = "-fx-text-fill: #FF4C4C; -fx-font-size: 14px; -fx-font-weight: bold;";
     private static final String ESTILO_EXITO = "-fx-text-fill: #4ADE80; -fx-font-size: 14px; -fx-font-weight: bold;";
 
-    private static final SalaDAO SALA_DAO = new SalaDAOMySQL(); // nuevo
+    private static final SalaDAO SALA_DAO = new SalaDAOMySQL();
 
     private Sala salaEditando;
 
@@ -64,13 +68,11 @@ public class SalaController {
         this.alertaSalaLabel.setWrapText(true);
         limpiarAlerta();
 
-// ----------------------
         try {
             MainController.cargarDatos();
         } catch (PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
-// ----------------------
 
         // Configurar salaTable con la lista compartida en memoria
         this.nombreSalaColumn.setCellValueFactory(data ->
@@ -109,6 +111,7 @@ public class SalaController {
         this.alertaSalaLabel.setManaged(false);
     }
 
+    // por elimina
     private int leerEntero(TextField campo, String nombreCampo) {
         String texto = campo.getText() == null ? "" : campo.getText().trim();
         if (texto.isEmpty()) {
@@ -121,6 +124,28 @@ public class SalaController {
         }
     }
 
+    private Integer leerEntero(TextField campo, String nombreCampo, CampoError clave, Map<CampoError, String> errores) {
+        String texto = campo.getText() == null ? "" : campo.getText().trim();
+        if (texto.isEmpty()) {
+            errores.put(clave, "El campo '" + nombreCampo + "' es obligatorio y debe ser un numero entero.");
+            return null;
+        }
+        try {
+            return Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            errores.put(clave, "El campo '" + nombreCampo + "' debe contener un numero entero valido.");
+            return null;
+        }
+    }
+
+    private void agregar(Map<CampoError, String> errores, CampoError clave, String error) {
+        if (error != null) {
+            errores.putIfAbsent(clave, error);
+        }
+    }
+// ----------------------
+
+    // por eliminar: sin uso
     private <T> T requerirSeleccion(T valor, String nombreCampo) {
         if (valor == null) {
             throw new IllegalArgumentException("Debe seleccionar una opcion para '" + nombreCampo + "'.");
@@ -162,13 +187,30 @@ public class SalaController {
     private void onGuardarSala() {
         try {
             String nombre = this.nombreSalaText.getText();
-            int capacidad = leerEntero(this.capacidadText, "Capacidad");
-            TipoPantalla pantalla = requerirSeleccion(this.tipoPantallaChoice.getValue(), "Tipo de Pantalla");
-            TipoSala tipoSala = requerirSeleccion(this.tipoSalaChoice.getValue(), "Tipo de Sala");
+            TipoPantalla pantalla = this.tipoPantallaChoice.getValue();
+            TipoSala tipoSala = this.tipoSalaChoice.getValue();
+
+            Map<CampoError, String> errores = new EnumMap<>(CampoError.class);
+
+            Integer capacidad = leerEntero(this.capacidadText, "Capacidad", CampoError.CAPACIDAD, errores);
+            agregar(errores, CampoError.PANTALLA_SALA, Validaciones.errorTipoPantalla(pantalla));
+            agregar(errores, CampoError.TIPO_SALA, Validaciones.errorTipoSala(tipoSala));
+            agregar(errores, CampoError.NOMBRE_SALA, Validaciones.errorNombreSala(nombre));
+            if (capacidad != null) {
+                agregar(errores, CampoError.CAPACIDAD, Validaciones.errorCapacidad(capacidad, this.salaEditando));
+            }
+            if (pantalla != null) {
+                agregar(errores, CampoError.PANTALLA_SALA, Validaciones.errorPantallaConFunciones(pantalla, this.salaEditando));
+            }
+
+            if (!errores.isEmpty()) {
+                setAlerta(errores.values().iterator().next(), true);
+                return;
+            }
 
             if (this.salaEditando == null) {
                 Sala nueva = new Sala(nombre, capacidad, pantalla, tipoSala);
-                SALA_DAO.insertar(nueva); // cambiado
+                SALA_DAO.insertar(nueva);
                 MainController.SALAS.add(nueva);
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Sala creada correctamente.", false);
@@ -183,8 +225,8 @@ public class SalaController {
                     this.salaEditando.setCapacidad(capacidad);
                     this.salaEditando.setPantalla(pantalla);
                     this.salaEditando.setTipoSala(tipoSala);
-                    SALA_DAO.actualizar(this.salaEditando); // nuevo
-                } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+                    SALA_DAO.actualizar(this.salaEditando);
+                } catch (IllegalArgumentException | PersistenciaException e) {
                     this.salaEditando.setNombre(nombreAnt);
                     this.salaEditando.setCapacidad(capacidadAnt);
                     this.salaEditando.setPantalla(pantallaAnt);
@@ -196,10 +238,11 @@ public class SalaController {
                 limpiarFormularioSinBorrarAlerta();
                 setAlerta("Sala actualizada correctamente.", false);
             }
-        } catch (IllegalArgumentException | PersistenciaException e) { // cambiado
+        } catch (IllegalArgumentException | PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
     }
+// ----------------------
 
     @FXML
     private void onLimpiarSala() {
@@ -249,14 +292,12 @@ public class SalaController {
             return;
         }
 
-// ----------------------
         try {
             SALA_DAO.eliminar(seleccionada.getId());
         } catch (PersistenciaException e) {
             setAlerta(e.getMessage(), true);
             return;
         }
-// ----------------------
 
         MainController.SALAS.remove(seleccionada);
         if (this.salaEditando == seleccionada) {
