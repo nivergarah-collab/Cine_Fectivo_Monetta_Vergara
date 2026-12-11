@@ -58,7 +58,7 @@
                               <VBox maxWidth="155.0" prefWidth="155.0">
                                  <children>
                                     <Label text="Idioma:" textFill="#E8E8F0"><font><Font size="15.0" /></font></Label>
-                                    <ChoiceBox fx:id="idiomaChoice" onAction="#onSeleccionarIdioma" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
+                                    <ChoiceBox fx:id="idiomaChoice" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
                                  </children>
                               </VBox>
                               <VBox maxWidth="155.0" prefWidth="155.0">
@@ -117,13 +117,13 @@
                               <VBox maxWidth="155.0" prefWidth="155.0">
                                  <children>
                                     <Label text="Formato Proyeccion:" textFill="#D4D4E0"><font><Font size="15.0" /></font></Label>
-                                    <ChoiceBox fx:id="proyeccionChoice" onAction="#onSeleccionarProyeccion" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
+                                    <ChoiceBox fx:id="proyeccionChoice" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
                                  </children>
                               </VBox>
                               <VBox maxWidth="155.0" prefWidth="155.0">
                                  <children>
                                     <Label text="Tipo de Pantalla:" textFill="#D4D4E0"><font><Font size="15.0" /></font></Label>
-                                    <ChoiceBox fx:id="pantallaChoice" onAction="#onSeleccionarPantalla" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
+                                    <ChoiceBox fx:id="pantallaChoice" prefHeight="25.0" prefWidth="155.0" style="-fx-background-color: #2A2A38; -fx-mark-color: #F5C518;" />
                                  </children>
                               </VBox>
                            </children>

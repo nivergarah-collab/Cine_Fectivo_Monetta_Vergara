@@ -1,6 +1,5 @@
 package com.examen.cine_fectivo.controller;
 
-import com.examen.cine_fectivo.conexion.CampoError;
 import com.examen.cine_fectivo.dao.FuncionDAO;
 import com.examen.cine_fectivo.dao.FuncionDAOMySQL;
 import com.examen.cine_fectivo.dao.PersistenciaException;
@@ -11,12 +10,11 @@ import com.examen.cine_fectivo.model.FuncionPopular;
 import com.examen.cine_fectivo.model.FuncionRegular;
 import com.examen.cine_fectivo.model.Proyectable;
 import com.examen.cine_fectivo.model.Sala;
-import com.examen.cine_fectivo.model.Validaciones; // nuevo
+import com.examen.cine_fectivo.model.Validaciones;
 import com.examen.cine_fectivo.model.enums.EstadoFuncion;
 import com.examen.cine_fectivo.model.enums.FormatoProyeccion;
 import com.examen.cine_fectivo.model.enums.Idioma;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
-import com.examen.cine_fectivo.model.enums.TipoSala;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -62,7 +60,6 @@ public class MainController {
 
     private static boolean datosCargados = false;
 
-    // --------------------------------------------------------------------------------------------------
 
     private Funcion funcionEditando;
 
@@ -175,8 +172,6 @@ public class MainController {
         datosCargados = true;
     }
 
-    // ---------------------------------------------------------------------------------------------------
-
     @FXML
     void initialize() {
         // Llenar controles con opciones y enums (usan toString())
@@ -286,7 +281,6 @@ public class MainController {
             errores.putIfAbsent(clave, error);
         }
     }
-// ----------------------
 
     private <T> T requerirSeleccion(T valor, String nombreCampo) {
         if (valor == null) {
@@ -388,22 +382,6 @@ public class MainController {
     private void seleccionarTipo(String tipoFuncion) {
         this.popularBox.setDisable(!FUNCION_POPULAR.equals(tipoFuncion));
         this.regularBox.setDisable(!FUNCION_REGULAR.equals(tipoFuncion));
-    }
-
-    // por eliminar: vacio, quitar tambien su onAction del FXML
-    @FXML
-    private void onSeleccionarIdioma() {
-        //candidato a elimirar
-    }
-
-    // por eliminar: vacio, quitar tambien su onAction del FXML
-    @FXML
-    private void onSeleccionarProyeccion() {
-    }
-
-    // por eliminar: vacio, quitar tambien su onAction del FXML
-    @FXML
-    private void onSeleccionarPantalla() {
     }
 
     @FXML
@@ -519,7 +497,7 @@ public class MainController {
             setAlerta(e.getMessage(), true);
         }
     }
-// ----------------------
+
 
     private Funcion crearFuncionDesdeFormulario(String tipo, String titulo, int duracion, int vendidas, Sala sala, Idioma idioma) {
         if (FUNCION_POPULAR.equals(tipo)) {

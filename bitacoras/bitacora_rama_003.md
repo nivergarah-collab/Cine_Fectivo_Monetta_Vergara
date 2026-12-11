@@ -12,19 +12,16 @@ PROBLEMA:
      mostrar la informacion completa de una funcion en tiempo real ( para mas interactividad hacer un onHolve? )
      TE DEJA COTIZAR PRODUCTOS FINALIZADOS
 
-    REGLAS:
-    a) Los errorres siempre deben estar agrupados por boton
-    b) Deben seguir un orden segun el camino visual por la interfaz
-            nombre tipo sala idioma duracion entradas   
-                                 formato proyeccion     tiempo en pantalla  dias en cartelera
-                                 entradas promocionales 
-            
-            nombre capacidad tipo pantalla tipo sala 
-
 !!!!!!!!!!
 
 
 
+003_005_N:
+Limpieza general de codigo (controllers y views). Se eliminaron los onSeleccionarIdioma-Pantalla-Proyeccion del view y sus metodos del controler. Se
+elimina leerentero() de 2 parametros del salaController.
+
+003_004_N:
+(bdc3873 003_004_N_Orden visual de mensaje de erres en pantalla) 
 
 
 003_004_N:
