@@ -1,11 +1,10 @@
 package com.examen.cine_fectivo.controller;
 
-import com.examen.cine_fectivo.conexion.CampoError;
 import com.examen.cine_fectivo.dao.PersistenciaException;
 import com.examen.cine_fectivo.dao.SalaDAO;
 import com.examen.cine_fectivo.dao.SalaDAOMySQL;
 import com.examen.cine_fectivo.model.Sala;
-import com.examen.cine_fectivo.model.Validaciones; // nuevo
+import com.examen.cine_fectivo.model.Validaciones;
 import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -111,19 +110,6 @@ public class SalaController {
         this.alertaSalaLabel.setManaged(false);
     }
 
-    // por elimina
-    private int leerEntero(TextField campo, String nombreCampo) {
-        String texto = campo.getText() == null ? "" : campo.getText().trim();
-        if (texto.isEmpty()) {
-            throw new IllegalArgumentException("El campo '" + nombreCampo + "' es obligatorio y debe ser un numero entero.");
-        }
-        try {
-            return Integer.parseInt(texto);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El campo '" + nombreCampo + "' debe contener un numero entero valido.");
-        }
-    }
-
     private Integer leerEntero(TextField campo, String nombreCampo, CampoError clave, Map<CampoError, String> errores) {
         String texto = campo.getText() == null ? "" : campo.getText().trim();
         if (texto.isEmpty()) {
@@ -142,15 +128,6 @@ public class SalaController {
         if (error != null) {
             errores.putIfAbsent(clave, error);
         }
-    }
-// ----------------------
-
-    // por eliminar: sin uso
-    private <T> T requerirSeleccion(T valor, String nombreCampo) {
-        if (valor == null) {
-            throw new IllegalArgumentException("Debe seleccionar una opcion para '" + nombreCampo + "'.");
-        }
-        return valor;
     }
 
     private void actualizarModoFormulario() {
@@ -242,7 +219,7 @@ public class SalaController {
             setAlerta(e.getMessage(), true);
         }
     }
-// ----------------------
+
 
     @FXML
     private void onLimpiarSala() {

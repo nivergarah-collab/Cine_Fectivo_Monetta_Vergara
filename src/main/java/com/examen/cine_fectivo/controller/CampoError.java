@@ -1,4 +1,4 @@
-package com.examen.cine_fectivo.conexion;
+package com.examen.cine_fectivo.controller;
 
 public enum CampoError {
     // Funcion

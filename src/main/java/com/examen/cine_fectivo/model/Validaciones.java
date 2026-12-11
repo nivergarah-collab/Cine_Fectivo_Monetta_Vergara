@@ -6,7 +6,7 @@ import com.examen.cine_fectivo.model.enums.TipoPantalla;
 import com.examen.cine_fectivo.model.enums.TipoSala;
 
 
-public class Validaciones {
+public final class Validaciones {
 
     public static final int MAX_FUNCIONES_POR_SALA = 8;
 
