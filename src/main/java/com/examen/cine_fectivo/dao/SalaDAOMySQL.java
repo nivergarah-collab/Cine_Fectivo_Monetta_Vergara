@@ -16,7 +16,7 @@ import java.util.List;
 public class SalaDAOMySQL implements SalaDAO {
     private static final String SQL_SELECT =
             "SELECT id, nombre, capacidad, pantalla, tipo_sala "
-                    + "FROM sala ORDER BY id";
+                    + "FROM sala WHERE activa = 1 ORDER BY id";
 
     private static final String SQL_INSERT =
             "INSERT INTO sala (nombre, capacidad, pantalla, tipo_sala) "
@@ -27,7 +27,7 @@ public class SalaDAOMySQL implements SalaDAO {
                     + "WHERE id = ?";
 
     private static final String SQL_DELETE =
-            "DELETE FROM sala WHERE id = ?";
+            "UPDATE sala SET activa = 0 WHERE id = ? AND activa = 1";
 
     @Override
     public List<Sala> obtenerTodos() throws PersistenciaException {
@@ -84,8 +84,7 @@ public class SalaDAOMySQL implements SalaDAO {
             ps.setInt(1, id);
             filas = ps.executeUpdate();
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo eliminar la sala con id " + id
-                    + ". Si tiene funciones asociadas, elimine o reasigne esas funciones primero.", e);
+            throw new PersistenciaException("No se pudo eliminar la sala con id " + id + ".", e); // cambiado
         }
         if (filas == 0) {
             throw new PersistenciaException("No se pudo eliminar: no existe la sala con id " + id + ".");
@@ -109,4 +108,3 @@ public class SalaDAOMySQL implements SalaDAO {
         ps.setString(4, sala.getTipoSala().name());
     }
 }
-

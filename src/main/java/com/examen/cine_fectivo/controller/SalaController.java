@@ -265,7 +265,7 @@ public class SalaController {
             return;
         }
         if (!seleccionada.getFunciones().isEmpty()) {
-            setAlerta("No se puede eliminar la sala porque tiene " + seleccionada.getFunciones().size() + " funcion(es) asociada(s).", true);
+            setAlerta("No se puede eliminar la sala porque tiene " + seleccionada.getFunciones().size() + " funcion(es) vigente(s).", true);
             return;
         }
 

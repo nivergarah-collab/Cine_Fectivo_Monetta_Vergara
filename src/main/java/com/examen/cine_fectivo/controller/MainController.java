@@ -405,15 +405,36 @@ public class MainController {
                     objetivo.setEstado(estadoAnterior);
                     throw e;
                 }
-                this.funcionTable.refresh();
-                actualizarPanelEstado(objetivo);
-                setAlerta("Estado actualizado a: " + objetivo.getEstado(), false);
+
+                if (objetivo.getEstado() == EstadoFuncion.FINALIZADA) {
+                    archivarFuncion(objetivo);
+                    setAlerta("Funcion finalizada y archivada en el historial.", false);
+                } else {
+                    this.funcionTable.refresh();
+                    actualizarPanelEstado(objetivo);
+                    setAlerta("Estado actualizado a: " + objetivo.getEstado(), false);
+                }
+
             } else {
                 setAlerta("La funcion ya finalizo; no puede avanzar de estado.", true);
             }
         } catch (IllegalArgumentException | PersistenciaException e) {
             setAlerta(e.getMessage(), true);
         }
+    }
+
+    private void archivarFuncion(Funcion funcion) {
+        funcion.getSala().quitarFuncion(funcion);
+        FUNCIONES.remove(funcion);
+        COTIZACION.remove(funcion);
+
+        if (this.funcionEditando == funcion) {
+            limpiarFormularioSinBorrarAlerta();
+        } else {
+            actualizarPanelEstado(this.funcionTable.getSelectionModel().getSelectedItem());
+        }
+
+        actualizarCotizacion();
     }
 
     @FXML
