@@ -1,6 +1,5 @@
 00
 PENDIENTE:
-1) Revisar operaciones sobre salas (eliminar) y funciones estado finalizado.
 2) Mostrar la informacion completa de una funcion (Y si tambien se crea un segundo label como el de
 la vista sala?)
 
@@ -15,8 +14,17 @@ PROBLEMA:
 !!!!!!!!!!
 
 
+003_006_N:
+
+a) Se agrega el atributo activa a sala desde el script. 
+b) Se modifica DELETE Y SELECT de Dao. La constante DELETE no elimina sala sino que actualiza su estado a inactivo.
+    SELECT solo muestra salas activas.
+c) Se modifican los controller. OnAvanzarEstado() de MainController, al llegar a FINALIZADA, archiva la 
+función con el método nuevo archivarFuncion(): la saca de la sala, la tabla y la cotización. Sigue 
+guardada en la base.
 
 003_005_N:
+(9d60df7 003_004_N_Limpieza basica controllers)
 Limpieza general de codigo (controllers y views). Se eliminaron los onSeleccionarIdioma-Pantalla-Proyeccion del view y sus metodos del controler. Se
 elimina leerentero() de 2 parametros del salaController.
 
