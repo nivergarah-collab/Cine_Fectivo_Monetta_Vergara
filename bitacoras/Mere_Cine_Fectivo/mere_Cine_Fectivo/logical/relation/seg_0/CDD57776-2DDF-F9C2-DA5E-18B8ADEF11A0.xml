@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="INCLUYE" directorySegmentName="seg_0" id="CDD57776-2DDF-F9C2-DA5E-18B8ADEF11A0">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:34:01 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<nameOnSource>incluye</nameOnSource>
+<nameOnTarget>incluye</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>*</sourceCardinality>
+<sourceEntity>EE99966D-F5D8-08FB-E066-BCF8D44D16B7</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>DF892CC1-ADFC-6EAB-17E6-9104D9DE3344</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

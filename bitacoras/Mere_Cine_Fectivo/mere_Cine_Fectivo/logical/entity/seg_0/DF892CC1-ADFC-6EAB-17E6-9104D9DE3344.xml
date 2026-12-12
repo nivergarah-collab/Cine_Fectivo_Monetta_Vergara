@@ -1,0 +1,145 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="DF892CC1-ADFC-6EAB-17E6-9104D9DE3344" name="FUNCION">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:12:42 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<generateDiscrimColumn>true</generateDiscrimColumn>
+<discriminatorAttributeID>4226E57F-3534-A8FF-144D-05B7DC67C396</discriminatorAttributeID>
+<discriminatorValue>tipo_fun</discriminatorValue>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_fun" id="F254A3CD-9DB3-2A1F-F784-024ABD797B48">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:34 UTC</createdTime>
+<comment><![CDATA[id_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="titu_peli" id="5364FEBD-DB7F-9C9E-9FFE-F36803A5CAC0">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:35 UTC</createdTime>
+<comment><![CDATA[titulo_pelicula]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="idio_fun" id="FF1B7269-D9A7-6DD5-13E9-F790BAE0AD38">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:35 UTC</createdTime>
+<comment><![CDATA[idioma_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dura_fun" id="52ED7DC8-6090-2E03-3433-E5802D00E000">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:36 UTC</createdTime>
+<comment><![CDATA[duracion_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="entra_ven_fun" id="C966E595-6296-D48D-61A6-DB0873CCDDD3">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:36 UTC</createdTime>
+<comment><![CDATA[entradas_vendidas_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="esta_fun" id="1715B8A4-76AF-E6E4-AFC0-C9CEF23390BC">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:36 UTC</createdTime>
+<comment><![CDATA[estado_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_sala" id="69B866E2-EB50-7317-0A91-114EB9F24D33">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:31:27 UTC</createdTime>
+<generatorID>0179EF3B-EAF1-9883-B76E-4D3F68D043AD</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<referedAttribute>8DCE0F25-5FA3-C3AD-CD3C-1C110630A019</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo_fun" id="4226E57F-3534-A8FF-144D-05B7DC67C396">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:56:07 UTC</createdTime>
+<comment><![CDATA[tipo_funcion]]></comment>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="4AD98F88-4B8D-9BC9-13A5-E4C5864FF182" name="FUNCION PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:17:51 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>F254A3CD-9DB3-2A1F-F784-024ABD797B48</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

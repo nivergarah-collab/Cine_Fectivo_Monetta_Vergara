@@ -1,0 +1,99 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="42D62769-306D-472E-A796-519AE7E4F063" name="SALA">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>33EA9E0E-DD68-3CDD-B1E1-3EE3D479AECB</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_sala" id="10D8D394-CD0E-F7EA-CA4E-F097A6D98AF4">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>8DCE0F25-5FA3-C3AD-CD3C-1C110630A019</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nomb_sala" id="F1DF78BE-6987-1321-292F-95612E7440D6">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[nombre_sala]]></comment>
+<generatorID>B7951835-B5BC-9C15-37B5-C393BD8A3E18</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="capa_sala" id="9EF5D4F7-D7A6-4E34-8769-FC9D3EE89144">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[capacidad_sala]]></comment>
+<generatorID>E04779D6-A3A6-4CAD-B82C-8D18C6B5B2EF</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_pant_sal" id="BD3A1787-97E4-E592-4FB8-3FCFF4F5333F">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[tipo_pantalla_sala]]></comment>
+<generatorID>C253C0C5-0136-5B7C-66DE-5B63248A556A</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_sala" id="53991947-BB07-8280-7488-0DCB709398D3">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>681D3F2C-62E1-6C72-BAD4-ADC7AE4B00E4</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="activa" id="E0935862-3C12-0700-9C12-9176A3CD6421">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>3B53A3BE-0588-91E3-E95D-7D0FA8F4CE0C</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A48E6ABA-D58B-780E-CC40-BD512F243832" name="SALA_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>68BEA5DB-D953-3D65-2037-45FF73676DA5</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="10D8D394-CD0E-F7EA-CA4E-F097A6D98AF4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

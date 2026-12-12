@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="614CA347-6804-1590-F25F-102DE232FE9E" name="FUNCIION_REGULAR">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>07CA2C81-1893-06F2-F7AF-F656702E3939</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_fun" id="DDE21CE0-3593-AB9F-CF6D-6989A1F5B034">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[id_funcion]]></comment>
+<generatorID>F254A3CD-9DB3-2A1F-F784-024ABD797B48</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="DE20EEA5-8134-F13B-E3A2-9F0C9FF73D57" referredColumn="DC2D12BC-8F6B-1540-9888-1041E8298A64"/>
+</associations>
+</Column>
+<Column name="apli_desc_fun_regu" id="9B9133EA-C5DD-F808-93C0-C642F78A5647">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[aplica_descuento_funcion_regular]]></comment>
+<generatorID>6356C7DA-1CEC-EE3E-C248-B2FF6F3CA5A2</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="pu_reem_fun_regu" id="D7C10A8C-CB88-D89C-585D-025F5AFC5DEC">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[puede_reembolsarse_funcion_regular]]></comment>
+<generatorID>4A2241D6-72CF-969F-A091-BE75D1B4A9C1</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ent_pro_fun_regu" id="1BD5A272-EAF5-310C-E165-F9FC0A136970">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[entrada_promocional_funcion_regular]]></comment>
+<generatorID>68F2888C-67AF-4A25-B19E-7CFB2DAC2470</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6DAAB845-4808-5F08-790C-27C98824DF73" name="FUNCIION_REGULAR_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>4AD98F88-4B8D-9BC9-13A5-E4C5864FF182</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DDE21CE0-3593-AB9F-CF6D-6989A1F5B034"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2CC934B3-B028-6F7D-CE22-CA411C5A80C4" name="FUNCIION_REGULAR_FUNCION_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>BBC4CD99-3FB7-0E16-24E5-8C8E0831BDC3</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DDE21CE0-3593-AB9F-CF6D-6989A1F5B034"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

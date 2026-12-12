@@ -1,0 +1,14 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKArc class="oracle.dbtools.crest.model.design.relational.FKArc" directorySegmentName="seg_0" id="C1DBDA99-B6C6-32CB-756A-8005E0B62096" name="FKArc_2">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<mandatory>false</mandatory>
+<reverseArc>true</reverseArc>
+<table>491549CF-DA75-3DBB-75F3-A2400609D931</table>
+<discriminatorColumn>49B2AB3E-1A8A-EF7D-FD4C-C526FFE2F10F</discriminatorColumn>
+<fkeys>
+<fkeyID>4FDE7EA6-1956-F9FB-BDD1-2A5BBA27FC68</fkeyID>
+<fkeyID>DE20EEA5-8134-F13B-E3A2-9F0C9FF73D57</fkeyID>
+</fkeys>
+</FKArc>

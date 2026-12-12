@@ -39,7 +39,7 @@ public class SalaDAOMySQL implements SalaDAO {
                 salas.add(crearSala(rs));
             }
         } catch (SQLException | IllegalArgumentException e) {
-            throw new PersistenciaException("No se pudieron obtener las salas de la base de datos.", e);
+            throw new PersistenciaException("No se pudieron obtener las salas de la base de datos."+e.getMessage(), e);
         }
         return salas;
     }

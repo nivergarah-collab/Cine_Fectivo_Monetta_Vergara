@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="mere_Cine_Fectivo" id="4264C513-A0BA-8B44-843D-92C706B8D2E2" version="3.5">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:12:05 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>4264C513-A0BA-8B44-843D-92C706B8D2E2</designId>
+</OSDM_Design>

@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="77DF9487-FAD6-80B6-5258-76573ACD23FE" name="INCLUYE">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="COTIZAR_id_coti" id="5527C549-AB3C-12FA-68B3-7A1B948EB7A2">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="B0A7FB1E-8275-0600-BECD-269BE8500D3E" referredColumn="94881A39-F37E-F631-AA0D-703D30A39669"/>
+</associations>
+</Column>
+<Column name="FUNCION_id_fun" id="09D7CB93-9408-595B-7740-D04C9989CF18">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="8A554EFD-FC71-BBF1-64A3-26EBEC6968B7" referredColumn="DC2D12BC-8F6B-1540-9888-1041E8298A64"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="99F60889-EE69-7299-8F9D-91A1580F7629" name="INCLUYE_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5527C549-AB3C-12FA-68B3-7A1B948EB7A2"/>
+<colUsage columnID="09D7CB93-9408-595B-7740-D04C9989CF18"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="47A7C0C3-3D37-EAEA-71CC-AED1D4F14DD7" name="INCLUYE_COTIZAR_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>CDD57776-2DDF-F9C2-DA5E-18B8ADEF11A0</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5527C549-AB3C-12FA-68B3-7A1B948EB7A2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1C7AD9FB-2514-4E8B-B08B-1F2CE8A64309" name="INCLUYE_FUNCION_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>CDD57776-2DDF-F9C2-DA5E-18B8ADEF11A0</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="09D7CB93-9408-595B-7740-D04C9989CF18"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

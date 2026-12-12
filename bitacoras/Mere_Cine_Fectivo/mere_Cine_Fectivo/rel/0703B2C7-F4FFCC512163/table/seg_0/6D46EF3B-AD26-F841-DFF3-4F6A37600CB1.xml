@@ -1,0 +1,91 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6D46EF3B-AD26-F841-DFF3-4F6A37600CB1" name="FUNCION_POPULAR">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>8BB8789B-253A-724A-2139-5258C3A99DBA</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_fun" id="B2EDF576-EC45-3E75-A883-A0B55D055D10">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[id_funcion]]></comment>
+<generatorID>F254A3CD-9DB3-2A1F-F784-024ABD797B48</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4FDE7EA6-1956-F9FB-BDD1-2A5BBA27FC68" referredColumn="DC2D12BC-8F6B-1540-9888-1041E8298A64"/>
+</associations>
+</Column>
+<Column name="for_fun_popu" id="A45E9935-57B3-24C3-8D05-13554C51CA50">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[formato_funcion_popular]]></comment>
+<generatorID>6FB56C80-09CB-1BD0-34C5-E06798CF526E</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_pant_fun_popu" id="7377878E-F565-57BB-7438-56E87B3F8172">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[tipo_pantalla_funcion_popular]]></comment>
+<generatorID>E45F7D19-FC47-66D5-5AF9-10DF5762AEEF</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dias_cart_fun_popu" id="13D662AA-9E6A-5DE0-F853-459BF8393BD4">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[dias_cartelera_funcion_popular]]></comment>
+<generatorID>678A0133-661F-2BA5-3AE6-5D9FC83AD51F</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="7A523985-F677-7787-FFDA-4449195D266A" name="FUNCION_POPULAR_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>4AD98F88-4B8D-9BC9-13A5-E4C5864FF182</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B2EDF576-EC45-3E75-A883-A0B55D055D10"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0069DB39-FEDE-D6CD-419F-18B4D21E34B0" name="FUNCION_POPULAR_FUNCION_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>7D6A19B7-1D84-C875-2FEB-FC3BC7AE5FFB</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B2EDF576-EC45-3E75-A883-A0B55D055D10"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
