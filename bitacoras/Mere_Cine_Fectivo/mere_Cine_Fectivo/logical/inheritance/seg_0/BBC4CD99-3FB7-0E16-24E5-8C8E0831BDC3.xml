@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.InheritanceRelation" name="Hierarchy_2" directorySegmentName="seg_0" id="BBC4CD99-3FB7-0E16-24E5-8C8E0831BDC3">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-08 04:23:04 UTC</createdTime>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<engineerTo>
+<item key="0703B2C7-B2FA-8E9A-960B-F4FFCC512163" value="true"/>
+</engineerTo>
+<identifying>false</identifying>
+<nameOnSource>Super Type</nameOnSource>
+<nameOnTarget>Sub Type</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceEntity>DF892CC1-ADFC-6EAB-17E6-9104D9DE3344</sourceEntity>
+<targetEntity>07CA2C81-1893-06F2-F7AF-F656702E3939</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

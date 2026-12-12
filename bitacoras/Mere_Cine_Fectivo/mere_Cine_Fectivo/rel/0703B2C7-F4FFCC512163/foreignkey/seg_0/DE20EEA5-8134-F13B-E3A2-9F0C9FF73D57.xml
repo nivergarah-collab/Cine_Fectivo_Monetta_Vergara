@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DE20EEA5-8134-F13B-E3A2-9F0C9FF73D57" containerWithKeyObject="614CA347-6804-1590-F25F-102DE232FE9E" localFKIndex="2CC934B3-B028-6F7D-CE22-CA411C5A80C4" name="FUNCIION_REGULAR_FUNCION_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>BBC4CD99-3FB7-0E16-24E5-8C8E0831BDC3</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<referredTableLongName>FUNCION</referredTableLongName>
+<arc>C1DBDA99-B6C6-32CB-756A-8005E0B62096</arc>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>491549CF-DA75-3DBB-75F3-A2400609D931</referredTableID>
+<keyObject>97584B5F-5C5A-9D19-39EA-A81B11DB91F3</keyObject>
+<referredKeyID>97584B5F-5C5A-9D19-39EA-A81B11DB91F3</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_fun</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<discriminatorValue>FUNCIION_REGULAR</discriminatorValue>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,64 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="554AB1BC-EAA3-A087-37D8-0B6965A2FED9" name="COTIZAR">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>EE99966D-F5D8-08FB-E066-BCF8D44D16B7</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_coti" id="94881A39-F37E-F631-AA0D-703D30A39669">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[id_cotizacion]]></comment>
+<generatorID>542D3DF3-8EE9-9955-6260-3DE2140E9990</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fech_coti" id="6C0B49D7-EFE0-B847-8BA3-D9E340BD7673">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[fecha_cotizacion]]></comment>
+<generatorID>D2E9FF23-6E26-EE2D-2588-114BBE7AF6C1</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tot_coti" id="8E102C75-D712-82A2-5D30-A460F1DD33BE">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[total_cotizacion]]></comment>
+<generatorID>2B8F3552-B8FC-6DD4-AE67-5948CCE6BFD7</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6F969993-DB54-5D25-914E-8729219473D5" name="COTIZAR_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>9BE26626-4112-582E-0D31-EA27EF42348E</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="94881A39-F37E-F631-AA0D-703D30A39669"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

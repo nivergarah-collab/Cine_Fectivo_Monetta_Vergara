@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="B0A7FB1E-8275-0600-BECD-269BE8500D3E" containerWithKeyObject="77DF9487-FAD6-80B6-5258-76573ACD23FE" localFKIndex="47A7C0C3-3D37-EAEA-71CC-AED1D4F14DD7" name="INCLUYE_COTIZAR_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>CDD57776-2DDF-F9C2-DA5E-18B8ADEF11A0</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<referredTableLongName>COTIZAR</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>554AB1BC-EAA3-A087-37D8-0B6965A2FED9</referredTableID>
+<keyObject>6F969993-DB54-5D25-914E-8729219473D5</keyObject>
+<referredKeyID>6F969993-DB54-5D25-914E-8729219473D5</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_coti</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

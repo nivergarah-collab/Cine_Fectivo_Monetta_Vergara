@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="20951B6E-1B77-2CD2-41B5-7BB4DAB82573" containerWithKeyObject="491549CF-DA75-3DBB-75F3-A2400609D931" localFKIndex="D5675FC9-07D1-437C-F085-443B6436756E" name="FUNCION_SALA_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>0179EF3B-EAF1-9883-B76E-4D3F68D043AD</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<referredTableLongName>SALA</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>42D62769-306D-472E-A796-519AE7E4F063</referredTableID>
+<keyObject>A48E6ABA-D58B-780E-CC40-BD512F243832</keyObject>
+<referredKeyID>A48E6ABA-D58B-780E-CC40-BD512F243832</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_sala</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

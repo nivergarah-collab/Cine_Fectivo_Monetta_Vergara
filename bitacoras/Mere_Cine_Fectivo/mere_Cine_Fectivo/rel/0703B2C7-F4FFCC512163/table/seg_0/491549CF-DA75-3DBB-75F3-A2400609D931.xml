@@ -1,0 +1,147 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="491549CF-DA75-3DBB-75F3-A2400609D931" name="FUNCION">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>DF892CC1-ADFC-6EAB-17E6-9104D9DE3344</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_fun" id="DC2D12BC-8F6B-1540-9888-1041E8298A64">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[id_funcion]]></comment>
+<generatorID>F254A3CD-9DB3-2A1F-F784-024ABD797B48</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="titu_peli" id="1767088B-4933-49C9-E78D-BC4C45B8778B">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[titulo_pelicula]]></comment>
+<generatorID>5364FEBD-DB7F-9C9E-9FFE-F36803A5CAC0</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="idio_fun" id="80200752-BDD0-5E92-0949-7B3BC3A067A6">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[idioma_funcion]]></comment>
+<generatorID>FF1B7269-D9A7-6DD5-13E9-F790BAE0AD38</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dura_fun" id="FD9E9E1E-2497-2A53-732B-BFB4FA0E460E">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[duracion_funcion]]></comment>
+<generatorID>52ED7DC8-6090-2E03-3433-E5802D00E000</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="entra_ven_fun" id="F843E148-CCD5-6339-8A04-54CA496064FB">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[entradas_vendidas_funcion]]></comment>
+<generatorID>C966E595-6296-D48D-61A6-DB0873CCDDD3</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="esta_fun" id="30A4ED15-64FE-914F-17A9-729E53095C70">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[estado_funcion]]></comment>
+<generatorID>1715B8A4-76AF-E6E4-AFC0-C9CEF23390BC</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="SALA_id_sala" id="CF55C50C-57FB-99F7-D60F-4E61390BB435">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>69B866E2-EB50-7317-0A91-114EB9F24D33</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="20951B6E-1B77-2CD2-41B5-7BB4DAB82573" referredColumn="10D8D394-CD0E-F7EA-CA4E-F097A6D98AF4"/>
+</associations>
+</Column>
+<Column name="tipo_fun" id="49B2AB3E-1A8A-EF7D-FD4C-C526FFE2F10F">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<comment><![CDATA[tipo_funcion]]></comment>
+<generatorID>4226E57F-3534-A8FF-144D-05B7DC67C396</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<constraintName>CH_INH_FUNCION</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>16</dataTypeSize>
+<listOfValues>
+<valueDef value="FUNCIION_REGULAR" description="entity FUNCIION_REGULAR"/>
+<valueDef value="FUNCION_POPULAR" description="entity FUNCION_POPULAR"/>
+<valueDef value="tipo_fun" description="entity FUNCION"/>
+</listOfValues>
+<ownDataTypeParameters>16,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<isDiscriminatorColumn>true</isDiscriminatorColumn>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="97584B5F-5C5A-9D19-39EA-A81B11DB91F3" name="FUNCION_PK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>4AD98F88-4B8D-9BC9-13A5-E4C5864FF182</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DC2D12BC-8F6B-1540-9888-1041E8298A64"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D5675FC9-07D1-437C-F085-443B6436756E" name="FUNCION_SALA_FK">
+<createdBy>alvar</createdBy>
+<createdTime>2026-12-12 00:31:36 UTC</createdTime>
+<generatorID>0179EF3B-EAF1-9883-B76E-4D3F68D043AD</generatorID>
+<ownerDesignName>mere_Cine_Fectivo</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CF55C50C-57FB-99F7-D60F-4E61390BB435"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
